@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reels Studio</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header>
+  <div class="brand">🎬 Reels <b>Studio</b></div>
+  <div id="buildBadge" class="badge">…</div>
+  <div class="spacer"></div>
+  <button id="btnBuild" class="btn ghost" title="Reensambla .build/index.html desde las escenas">↻ Rebuild</button>
+  <button id="btnFull" class="btn primary">🎞 Render completo (60 s)</button>
+</header>
+
+<main>
+  <!-- ============ ESCENAS ============ -->
+  <section id="panelScenes" class="panel">
+    <h2>Escenas <span id="sceneCount" class="muted"></span></h2>
+    <div id="sceneList"></div>
+    <div id="buildError" class="error" hidden></div>
+  </section>
+
+  <!-- ============ PREVIEW ============ -->
+  <section class="panel playerPanel">
+    <div class="playerTop">
+      <div id="nowPlaying" class="now">—</div>
+      <div class="transport">
+        <button id="btnPlay" class="btn icon" title="Reproducir/Pausar">▶</button>
+        <input id="scrub" type="range" min="0" max="60" step="0.01" value="0">
+        <div id="timeLabel" class="time">00:00.00 / 01:00.00</div>
+        <button id="btnLoop" class="btn chip" title="Repetir solo la escena actual">🔁 escena</button>
+        <button id="btnMute" class="btn chip" title="Silenciar voz/música">🔊 audio</button>
+      </div>
+    </div>
+    <div id="stageWrap">
+      <div id="stageInner">
+        <iframe id="preview" src="/preview/" width="1080" height="1920" frameborder="0"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRABAJOS + DESCARGAS ============ -->
+  <section class="panel jobsPanel">
+    <h2>Trabajo</h2>
+    <div id="jobBox" class="jobBox muted">Sin renders en cola.</div>
+    <pre id="jobLog" class="log" hidden></pre>
+
+    <h2>Descargas</h2>
+    <div id="downloads" class="downloads muted">—</div>
+
+    <h2>Atajos</h2>
+    <div class="hints">
+      <div><kbd>espacio</kbd> reproducir / pausa</div>
+      <div><kbd>←</kbd><kbd>→</kbd> ±1 s · <kbd>⇧</kbd> ±0.1 s</div>
+      <div><kbd>1</kbd>–<kbd>9</kbd> saltar a la escena</div>
+      <div>Render por escena ≈ 25–60 s · completo ≈ 6 min</div>
+    </div>
+  </section>
+</main>
+
+<audio id="voice" src="/assets/audio/final_mix.wav" preload="auto"></audio>
+<script src="/app.js"></script>
+</body>
+</html>

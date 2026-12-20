@@ -107,7 +107,7 @@ async function renderSegment(f0, f1, outPath, label) {
       await writeWithBackpressure(ff.stdin, buf);
     }
     const doneFrames = base + n - f0;
-    if (doneFrames === count || doneFrames % 300 < WORKERS) {
+    if (doneFrames === count || doneFrames % 30 < WORKERS) {
       const el = (Date.now() - t0) / 1000;
       const fpsEff = doneFrames / Math.max(0.01, el);
       const eta = (count - doneFrames) / Math.max(0.1, fpsEff);
