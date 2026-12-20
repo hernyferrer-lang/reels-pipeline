@@ -7,6 +7,10 @@ node_modules/
 # frames de QA (regenerables con: node render.mjs --preview)
 preview/
 
+# caché de síntesis TTS y mezcla temporal
+assets/audio/voice/.cache/
+assets/audio/_raw_mix.wav
+
 # modelos TTS pesados — descargarlos (ver README § Voz)
 # 109 MB > límite de GitHub (100 MB)
 assets/voice/*.onnx

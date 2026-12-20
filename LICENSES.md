@@ -33,9 +33,8 @@ exportarlo a servicios musicales (Spotify, Apple Music…).
 
 | Voz | Modelo | Uso |
 |---|---|---|
-| `es_MX-claude-high` | Narrador / Padre | Narración y diálogo del padre |
-| `es_MX-ald-medium` | Marcos | Diálogo de Marcos |
-| `es_AR-daniela-high` | Sofía / Criatura | Sofía (pitch-shifted para la criatura) |
+| `es_MX-ald-medium` | Narrador / Padre / Marcos | Narración grave, padre alterado y diálogo de Marcos |
+| `es_AR-daniela-high` | Sofía / Criatura | Sofía (pitch infantil) y Criatura (doble capa infantil + sub-armónico) |
 
 Modelos descargados de la distribución oficial de Piper TTS (huggingface
 rhasspy/piper-voices). Licencia de los modelos: ver la tarjeta de cada modelo

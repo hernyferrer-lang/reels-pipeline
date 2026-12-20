@@ -1,4 +1,4 @@
-# reels — pipeline HTML motion graphics → MP4 ($0)
+# reels-pipeline — pipeline HTML motion graphics → MP4 ($0)
 
 Pipeline **100 % gratuita y apta para monetización** para producir Reels /
 TikTok / Shorts verticales (1080×1920 @30fps) a partir de animación HTML:
@@ -33,23 +33,31 @@ Los modelos `.onnx` **no van al repo** (el de 109 MB supera el límite de
 GitHub). Descargarlos una vez en `assets/voice/`:
 
 ```bash
-# desde https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_MX/claude/high
+# desde https://huggingface.co/rhasspy/piper-voices
 # (mismos nombres que ya espera tts.py)
-#   es_MX-claude-high.onnx (+ .onnx.json)
-#   es_MX-ald-medium.onnx   (+ .onnx.json)
-#   es_AR-daniela-high.onnx (+ .onnx.json)
+#   es_MX-ald-medium.onnx   (+ .onnx.json)  — Narrador, Padre y Marcos
+#   es_AR-daniela-high.onnx (+ .onnx.json)  — Sofía y Criatura
 ```
 
 ## Uso
 
+Pipeline completo en un solo comando (TTS + SFX + mezcla con ducking + render paralelo + QA):
+
 ```bash
-python tts.py          # guion → timeline.json + voice_mix.wav
-python sfx.py          # SFX sintéticos (numpy)
-python mix.py          # → assets/audio/final_mix.wav (60.000 s exactos)
-node render.mjs --preview "16.65,44.75,59.4"   # PNGs de control
-node render.mjs --full                         # → out/reel-001-silent.mp4
-ffmpeg -i out/reel-001-silent.mp4 -i assets/audio/final_mix.wav \
-  -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t 60 out/reel-001.mp4
+python build.py                # genera out/reel-001.mp4 (60.000 s con audio) y ejecuta QA
+python build.py --preview      # genera audio + PNGs de control + probes visuales
+python build.py --workers 6    # ajusta páginas Chromium en paralelo
+```
+
+O paso a paso:
+
+```bash
+python tts.py                  # guion → timeline.json (cues + palabras + anclas) + voice_mix.wav
+python sfx.py                  # SFX sintéticos (numpy)
+python mix.py                  # → assets/audio/final_mix.wav (ducking + loudnorm 2-pass, 60.000 s)
+node render.mjs --preview      # PNGs de control en preview/
+node render.mjs --full         # → out/reel-001.mp4 (render paralelo + mux audio en 1 pasada)
+python qa.py                   # verifica duración, silencio 59–60 s, sync voz↔subtítulos y layout
 ```
 
 ## Licencias

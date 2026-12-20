@@ -1,10 +1,19 @@
 {
-  "name": "reels",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "reels-pipeline",
+  "version": "2.0.0",
+  "description": "Pipeline HTML motion graphics -> MP4 ($0) con subtítulos sincronizados palabra por palabra",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hernyferrer-lang/reels-pipeline.git"
+  },
+  "main": "render.mjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "python build.py",
+    "audio": "python build.py --audio-only",
+    "preview": "node render.mjs --preview",
+    "render": "node render.mjs --full",
+    "qa": "python qa.py",
+    "probe": "node probe2.mjs"
   },
   "keywords": [],
   "author": "",

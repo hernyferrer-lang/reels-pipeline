@@ -19,9 +19,17 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 #dark { position:absolute; inset:0; opacity:0; z-index:51; background:#000; }
 #grain { position:absolute; inset:0; z-index:60; opacity:.08; mix-blend-mode:overlay; background-repeat:repeat; }
 #vig { position:absolute; inset:0; z-index:59; background:radial-gradient(ellipse 75% 62% at 50% 46%, rgba(0,0,0,0) 42%, rgba(0,0,0,.55) 78%, rgba(0,0,0,.92) 100%); }
-#subs { position:absolute; left:60px; top:1465px; width:1080px; z-index:70; text-align:center; }
-#subs .line { font-family:'Oswald'; font-weight:500; font-size:56px; line-height:1.28; color:#fff; text-shadow:0 3px 0 #000, 0 0 22px #000, 0 0 6px #000; letter-spacing:1px; opacity:0; padding:0 70px; }
-#subs .line.cri { color:#ffe9a8; }
+#subs { position:absolute; left:0; top:1430px; width:1080px; padding:0 76px; z-index:70; display:flex; justify-content:center; pointer-events:none; }
+#subs .line { display:inline-block; max-width:920px; font-family:'Oswald'; font-weight:500; font-size:56px; line-height:1.28; color:#fff; text-align:center; text-shadow:0 3px 0 #000, 0 0 20px #000, 0 0 6px #000; letter-spacing:0.8px; opacity:0; padding:12px 28px; border-radius:16px; background:rgba(4,4,8,0.56); box-shadow:0 6px 28px rgba(0,0,0,0.45); }
+#subs .line .w { display:inline-block; margin:0 6px; transition:none; }
+#subs .line .w.past { color:#f4f2ec; opacity:0.94; }
+#subs .line .w.active { color:#ffe066; opacity:1; transform:scale(1.06); text-shadow:0 3px 0 #000, 0 0 22px rgba(255,224,102,0.55), 0 0 8px #000; }
+#subs .line .w.future { color:#d8d6d0; opacity:0.46; }
+#subs .line.padre .w.active { color:#ff6b6b; text-shadow:0 3px 0 #000, 0 0 22px rgba(255,80,80,0.6), 0 0 8px #000; }
+#subs .line.cri .w.past { color:#f5e4b0; }
+#subs .line.cri .w.active { color:#ffd85c; text-shadow:0 3px 0 #000, 0 0 24px rgba(255,200,70,0.65), 0 0 8px #000; }
+#subs .line.sofia .w.past { color:#ece8ff; }
+#subs .line.sofia .w.active { color:#b8dcff; text-shadow:0 3px 0 #000, 0 0 22px rgba(150,205,255,0.55), 0 0 8px #000; }
 #finaltext { position:absolute; left:90px; top:840px; width:900px; z-index:80; text-align:center; font-family:'SpecialElite'; font-size:62px; color:#cfc9c2; opacity:0; letter-spacing:2px; line-height:1.5; }
 /* ---------- tipografía cinética ---------- */
 .k { position:absolute; left:0; width:1080px; text-align:center; font-family:'Anton'; color:#f2efe9; opacity:0; z-index:30; }
@@ -100,11 +108,11 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
     <div class="abs" id="red1" style="inset:0;background:radial-gradient(ellipse 90% 55% at 50% 30%, rgba(190,10,10,.55), rgba(120,0,0,.12) 55%, transparent 75%);opacity:.5"></div>
     <div class="dust" id="d1"></div><div class="dust" id="d2"></div><div class="dust" id="d3"></div>
     <div class="dust" id="d4"></div><div class="dust" id="d5"></div><div class="dust" id="d6"></div>
-    <!-- tipografía -->
-    <div class="k" id="k1a" style="top:430px;font-size:96px;letter-spacing:6px">EL MUNDO TERMINÓ</div>
-    <div class="k" id="k1b" style="top:560px;font-size:210px;color:#b31212">19 DÍAS</div>
-    <div class="k" id="k1c" style="top:1120px;font-size:78px;letter-spacing:4px">UNA RAZÓN PARA SEGUIR VIVO</div>
-    <div class="k" id="k1d" style="top:1250px;font-size:170px;color:#e8c14a">SU HIJA</div>
+    <!-- tipografía (siempre por encima de la zona de subtítulos) -->
+    <div class="k" id="k1a" style="top:370px;font-size:94px;letter-spacing:6px">EL MUNDO TERMINÓ</div>
+    <div class="k" id="k1b" style="top:500px;font-size:206px;color:#b31212">19 DÍAS</div>
+    <div class="k" id="k1c" style="top:960px;font-size:74px;letter-spacing:4px">UNA RAZÓN PARA SEGUIR VIVO</div>
+    <div class="k" id="k1d" style="top:1075px;font-size:168px;color:#e8c14a">SU HIJA</div>
   </div>
 
   <!-- ================= ESCENA 2 — LA TRAICIÓN ================= -->
@@ -153,8 +161,8 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
       </g>
     </svg>
     <div class="abs" id="red2" style="inset:0;background:radial-gradient(ellipse 80% 50% at 55% 35%, rgba(180,15,15,.35), transparent 70%);opacity:.4"></div>
-    <div class="k" id="k2a" style="top:300px;font-size:150px;color:#c11212;transform:rotate(-4deg)">¡ESTÁ MORDIDO!</div>
-    <div class="k" id="k2b" style="top:1620px;font-size:96px;letter-spacing:4px">PISO 14</div>
+    <div class="k" id="k2a" style="top:270px;font-size:146px;color:#c11212;transform:rotate(-4deg)">¡ESTÁ MORDIDO!</div>
+    <div class="k" id="k2b" style="top:275px;font-size:132px;color:#e8c14a;letter-spacing:6px">PISO 14</div>
   </div>
 
   <!-- ================= ESCENA 3 — ESCALERAS ================= -->
@@ -366,14 +374,16 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
       </g>
       <!-- figura con vestido amarillo al fondo -->
       <g id="sofiFig" style="transform-origin:540px 1180px">
-        <ellipse cx="540" cy="1108" rx="34" ry="40" fill="#0b0b0d"/>
+        <g id="sofiHead" style="transform-origin:540px 1135px">
+          <ellipse cx="540" cy="1108" rx="34" ry="40" fill="#0b0b0d"/>
+          <path d="M506,1090 q34,-46 68,0 q6,-58 -34,-64 q-40,6 -34,64z" fill="#0b0b0d"/>
+        </g>
         <path d="M506,1148 q34,-16 68,0 l10,120 q-44,20 -88,0z" fill="#c9a514"/>
         <path d="M500,1268 l40,-100 l42,100 z" fill="#e8c14a"/>
         <rect x="514" y="1270" width="14" height="86" rx="7" fill="#0b0b0d"/>
         <rect x="556" y="1270" width="14" height="86" rx="7" fill="#0b0b0d"/>
         <rect x="494" y="1152" width="13" height="90" rx="6" fill="#0b0b0d" transform="rotate(16 500 1197)"/>
         <rect x="574" y="1152" width="13" height="90" rx="6" fill="#0b0b0d" transform="rotate(-16 580 1197)"/>
-        <path d="M506,1090 q34,-46 68,0 q6,-58 -34,-64 q-40,6 -34,64z" fill="#0b0b0d"/>
       </g>
       <!-- halo tenue detrás de la figura -->
       <ellipse id="halo" cx="540" cy="1160" rx="190" ry="260" fill="none" stroke="#3f4a6b" stroke-width="60" opacity=".12"/>
@@ -454,12 +464,32 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 </div>
 
 <script>
-const TL = __TIMELINE__;
-const L = Object.fromEntries(TL.map(x => [x.id, x]));
-const DUR = 60, FPS = 30;
+const RAW_TL = __TIMELINE__;
+const LINES = Array.isArray(RAW_TL) ? RAW_TL : RAW_TL.lines;
+const CUES = Array.isArray(RAW_TL)
+  ? RAW_TL.map((x, i) => ({
+      id: x.id + '_c' + i, line_id: x.id, speaker: x.speaker,
+      text: x.text, start: x.start, end: x.end,
+      words: x.text.split(/\s+/).map((w, wi, arr) => ({
+        w,
+        start: x.start + (wi / arr.length) * (x.end - x.start),
+        end: x.start + ((wi + 1) / arr.length) * (x.end - x.start),
+      })),
+    }))
+  : RAW_TL.cues;
+const L = Object.fromEntries(LINES.map(x => [x.id, x]));
+const AN = (RAW_TL && RAW_TL.anchors) ? RAW_TL.anchors : {
+  k1_termino: 0.30, k1_19dias: 1.60, k1_razon: 4.10, k1_hija: 6.15,
+  k2_piso14: 12.20, knocks: 7.80, door_open: 8.35, slam: 16.35,
+  jumpscare1: 16.60, breath_chase: 17.40, piano_in: 22.00,
+  click: 30.65, jumpscare2: 44.60, piano_cut: 49.23, drone_start: 49.23,
+  cry1: 54.00, cry2: 57.50, blackout: 59.0,
+};
+const DUR = (RAW_TL && RAW_TL.duration) || 60;
+const FPS = (RAW_TL && RAW_TL.fps) || 30;
 const $ = id => document.getElementById(id);
 const clamp01 = x => Math.max(0, Math.min(1, x));
-const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const seg = (t, a, b) => (b <= a ? (t >= b ? 1 : 0) : clamp01((t - a) / (b - a)));
 const smooth = x => x * x * (3 - 2 * x);
 const S = (t, a, b) => smooth(seg(t, a, b));           // suave 0..1
 const lerp = (a, b, x) => a + (b - a) * x;
@@ -467,17 +497,17 @@ function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x -
 const op = (el, v) => { el.style.opacity = v; };
 const tr = (el, v) => { el.style.transform = v; };
 
-/* ---------- grano de película (6 variantes pre-generadas) ---------- */
-const grainURLs = [];
-for (let i = 0; i < 6; i++) {
+/* ---------- grano de película (1 textura pre-generada, solo desplaza posición) ---------- */
+(function initGrain() {
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const ctx = c.getContext('2d'); const img = ctx.createImageData(256, 256);
   for (let p = 0; p < img.data.length; p += 4) {
-    const v = 40 + rnd(i * 10000 + p) * 175;
+    const v = 40 + rnd(10000 + p) * 175;
     img.data[p] = img.data[p+1] = img.data[p+2] = v; img.data[p+3] = 255;
   }
-  ctx.putImageData(img, 0, 0); grainURLs.push(c.toDataURL());
-}
+  ctx.putImageData(img, 0, 0);
+  $('grain').style.backgroundImage = `url(${c.toDataURL()})`;
+})();
 
 /* ---------- caras jumpscare ---------- */
 function faceSVG(kind) {
@@ -542,6 +572,9 @@ $('face2').innerHTML = faceSVG('sofi');
 })();
 
 /* ================= ANIMACIÓN ================= */
+const S2_START = Math.min(7.70, AN.knocks - 0.10);
+const S3_START = AN.jumpscare1 + 0.42;
+
 function sceneVis(t, a, b, fade = 0.10) {
   if (t < a - fade || t >= b + fade) return 0;
   if (t < a) return (t - (a - fade)) / fade;
@@ -551,23 +584,34 @@ function sceneVis(t, a, b, fade = 0.10) {
 
 function shakeAmp(t) {
   let a = 0;
-  if (t >= 16.32 && t < 16.60) a = 14;              // portazo
-  if (t >= 16.60 && t < 17.55) a = 30;              // jumpscare 1
-  if (t >= 17.55 && t < 21.0) a = 10;               // persecución
-  if (t >= 44.60 && t < 46.60) a = 38;              // jumpscare 2
-  if (t >= 46.60 && t < 47.30) a = 16;
-  if (t >= 52.2 && t < 54.05) a = 2.5;              // sollozo
+  if (t >= AN.slam && t < AN.jumpscare1) a = 15;                     // portazo
+  if (t >= AN.jumpscare1 && t < AN.jumpscare1 + 0.95) a = 30;        // jumpscare 1
+  if (t >= AN.jumpscare1 + 0.95 && t < 21.0) a = 9;                  // persecución
+  if (t >= AN.jumpscare2 && t < AN.jumpscare2 + 2.00) a = 38;        // jumpscare 2
+  if (t >= AN.jumpscare2 + 2.00 && t < L.s5_criatura.start) a = 14;
+  if (t >= L.s6_marcos.start && t < L.s6_marcos.end) a = 2.4;        // sollozo
   return a;
 }
 
+function kinetic(id, t, a, b, opt = {}) {
+  const el = $(id);
+  if (t < a || t > b) { op(el, 0); return; }
+  const inP = S(t, a, a + 0.24);
+  const outP = 1 - S(t, b - 0.28, b);
+  op(el, Math.min(inP, outP));
+  const y = lerp(opt.y || 55, 0, inP);
+  const s = lerp(opt.s || 1.18, 1, inP);
+  const rot = opt.rot || 0;
+  tr(el, `translateY(${y}px) scale(${s}) rotate(${rot}deg)`);
+}
+
 function s1(t) {
-  $('s1').style.opacity = sceneVis(t, -0.2, 7.75);
-  if (t > 7.9) return;
-  const p = S(t, 0, 7.75);
-  tr($('cam'), 'scale(1)');
-  // dolly-in lento
+  $('s1').style.opacity = sceneVis(t, -0.2, S2_START);
+  if (t > S2_START + 0.15) return;
+  const p = S(t, 0, S2_START);
+  // dolly-in lento (sin pisar el transform de #cam)
   const sc = lerp(1.03, 1.10, p);
-  tr($('s1').querySelector('svg'), `scale(${sc}) translate(${-20*p}px, ${-40*p}px)`);
+  tr($('s1').querySelector('svg'), `scale(${sc}) translate(${-20 * p}px, ${-40 * p}px)`);
   // parpadeo luz roja
   const fl = 0.45 + 0.55 * rnd(Math.floor(t * 14));
   if (rnd(Math.floor(t * 6.3)) > 0.82) op($('red1'), fl * 0.15);
@@ -584,68 +628,51 @@ function s1(t) {
   }
   // criatura fugaz
   const c = $('c1');
-  if (t > 5.3 && t < 6.7) {
-    const app = t < 5.9 ? seg(t, 5.3, 5.9) : 1 - seg(t, 6.2, 6.7);
+  if (t > 5.2 && t < 6.7) {
+    const app = t < 5.85 ? seg(t, 5.2, 5.85) : 1 - seg(t, 6.15, 6.7);
     op(c, app * (0.35 + 0.65 * rnd(Math.floor(t * 24))));
-    tr(c, `scale(${lerp(0.7, 1.05, app)})`, );
+    tr(c, `scale(${lerp(0.7, 1.05, app)})`);
     c.style.transformOrigin = '540px 1100px';
   } else op(c, 0);
-  // tipografía sincronizada con el narrador
-  kinetic('k1a', t, 0.5, 3.2, { y: 60, s: 1.15 });
-  kinetic('k1b', t, 1.6, 5.4, { y: 90, s: 1.5, rot: -2 });
-  kinetic('k1c', t, 4.3, 6.9, { y: 50, s: 1.1 });
-  kinetic('k1d', t, 6.15, 7.9, { y: 70, s: 1.35 });
-}
-
-function kinetic(id, t, a, b, opt = {}) {
-  const el = $(id);
-  if (t < a || t > b) { op(el, 0); return; }
-  const inP = S(t, a, a + 0.30);
-  const outP = 1 - S(t, b - 0.35, b);
-  op(el, Math.min(inP, outP));
-  const y = lerp(opt.y || 60, 0, inP);
-  const s = lerp(opt.s || 1.2, 1, inP);
-  const rot = opt.rot || 0;
-  tr(el, `translateY(${y}px) scale(${s}) rotate(${rot}deg)`);
+  // tipografía sincronizada con las palabras exactas del narrador
+  kinetic('k1a', t, AN.k1_termino, AN.k1_19dias + 1.35, { y: 55, s: 1.15 });
+  kinetic('k1b', t, AN.k1_19dias, AN.k1_razon - 0.20, { y: 80, s: 1.45, rot: -2 });
+  kinetic('k1c', t, AN.k1_razon, AN.k1_hija - 0.05, { y: 48, s: 1.1 });
+  kinetic('k1d', t, AN.k1_hija, Math.min(S2_START - 0.05, L.s1_narr.end + 0.55), { y: 65, s: 1.32 });
 }
 
 function s2(t) {
-  $('s2').style.opacity = sceneVis(t, 7.75, 17.0);
-  if (t < 7.6 || t > 17.1) return;
-  // la puerta se abre
-  const open = S(t, 8.38, 8.62);
-  tr($('doorLeaf'), `scaleX(${lerp(1, 0.06, open)})`);
-  op($('doorInterior'), open);
-  op($('doorRect'), 1 - open * 0.92);
-  // brazo del padre señalando
-  if (t > 8.6 && t < 11.6) {
-    const agit = Math.sin(t * 17) * 6 * (1 - S(t, 11.0, 11.6));
+  $('s2').style.opacity = sceneVis(t, S2_START, S3_START);
+  if (t < S2_START - 0.15 || t > S3_START + 0.15) return;
+  // apertura de puerta + cierre animado con portazo (slam)
+  const open = S(t, AN.door_open, L.s2_padre.start);
+  const close = S(t, AN.slam - 0.04, AN.slam + 0.12);
+  const doorOpenAmt = open * (1 - close);
+  tr($('doorLeaf'), `scaleX(${lerp(1, 0.06, doorOpenAmt)})`);
+  op($('doorInterior'), doorOpenAmt);
+  op($('doorRect'), 1 - doorOpenAmt * 0.92);
+  // brazo del padre señalando mientras grita
+  if (t > L.s2_padre.start && t < L.s2_padre.end + 0.25) {
+    const agit = Math.sin(t * 17) * 6 * (1 - S(t, L.s2_padre.end - 0.3, L.s2_padre.end + 0.25));
     tr($('dadArm'), `rotate(${-14 + agit}deg)`);
   }
-  // Marcos golpea (7.85-8.4)
-  if (t > 7.8 && t < 8.5) {
-    const k = Math.max(0, Math.sin((t - 7.8) * 22));
+  // Marcos golpea la puerta sincronizado con knocks.wav
+  if (t >= AN.knocks && t < AN.door_open + 0.05) {
+    const k = Math.max(0, Math.sin((t - AN.knocks) * 26));
     tr($('m2arm'), `rotate(${-10 - k * 38}deg)`);
   } else tr($('m2arm'), 'rotate(-6deg)');
-  // reacción: Marcos retrocede al grito / puerta se cierra
-  const push = S(t, 15.9, 16.35);
-  const mx = lerp(0, -70, push);
-  tr($('marcos2'), `translateX(${mx}px)`);
-  const slam = t >= 16.32 ? 1 - S(t, 16.32, 16.44) : 0;
-  if (t > 16.3) {
-    tr($('doorLeaf'), `scaleX(${lerp(1, 1, 0)})`);
-    op($('doorInterior'), 0); op($('doorRect'), 1);
-    tr($('doorLeaf'), 'scaleX(1)');
-  }
+  // Marcos retrocede justo antes del portazo
+  const push = S(t, AN.slam - 0.42, AN.slam + 0.02);
+  tr($('marcos2'), `translateX(${lerp(0, -72, push)}px)`);
   op($('red2'), 0.35 + 0.3 * rnd(Math.floor(t * 11)));
-  kinetic('k2a', t, 8.85, 11.4, { y: 80, s: 1.4, rot: -4 });
-  kinetic('k2b', t, 12.2, 15.6, { y: 60, s: 1.2 });
+  kinetic('k2a', t, L.s2_padre.start, L.s2_padre.end + 0.05, { y: 72, s: 1.35, rot: -4 });
+  kinetic('k2b', t, AN.k2_piso14, L.s2_marcos.end - 0.20, { y: 55, s: 1.22 });
 }
 
 function s3(t) {
-  $('s3').style.opacity = sceneVis(t, 17.0, 27.75);
-  if (t < 16.9 || t > 27.9) return;
-  const runP = seg(t, 17.2, 21.0);
+  $('s3').style.opacity = sceneVis(t, S3_START, 27.75);
+  if (t < S3_START - 0.15 || t > 27.9) return;
+  const runP = seg(t, S3_START + 0.15, 21.0);
   // Marcos corre por las escaleras
   const m = $('m3');
   const x = lerp(120, 640, runP), y = lerp(1700, 860, runP);
@@ -653,7 +680,7 @@ function s3(t) {
   tr(m, `translate(${x}px, ${y + bob}px) rotate(${Math.sin(t * 6.5) * 5}deg)`);
   op(m, 1);
   // infectados: persiguen y luego se quedan abajo
-  const zp = seg(t, 17.3, 21.2);
+  const zp = seg(t, S3_START + 0.25, 21.2);
   const zx = lerp(20, 430, zp), zy = lerp(1880, 1330, zp);
   tr($('z1'), `translate(${zx}px, ${zy + Math.sin(t * 11) * 10}px) rotate(${Math.sin(t * 5.5) * 9}deg)`);
   tr($('z2'), `translate(${lerp(-80, 300, zp)}px, ${lerp(1960, 1470, zp) + Math.sin(t * 9 + 2) * 12}px) rotate(${Math.sin(t * 4.5 + 1) * -12}deg)`);
@@ -675,15 +702,17 @@ function s3(t) {
     el.style.top = (400 + ((rnd(i * 7) * 1200 + t * 22) % 1300)) + 'px';
     el.style.opacity = 0.2 + 0.2 * Math.abs(Math.sin(t * 1.7 + i));
   }
-  // el dibujo
+  // el dibujo sincronizado con el susurro de Marcos
   const dr = $('drawing');
-  const dIn = S(t, 21.6, 22.4), dZoom = S(t, 22.6, 24.2), dOut = S(t, 26.4, 27.2);
+  const dIn = S(t, L.s3_marcos.start - 0.70, L.s3_marcos.start + 0.10);
+  const dZoom = S(t, L.s3_marcos.start + 0.25, L.s3_marcos.start + 2.0);
+  const dOut = S(t, L.s3_marcos.end - 0.25, Math.min(27.55, L.s3_marcos.end + 0.45));
   const rot = lerp(-14, -3, dIn);
-  const sc = lerp(0.5, 1.02, dIn) * lerp(1, 1.5, dZoom);
-  tr(dr, `translateY(${lerp(300, 0, dIn)}px) rotate(${rot}deg) scale(${sc})`);
+  const sc = lerp(0.5, 1.0, dIn) * lerp(1, 1.38, dZoom);
+  tr(dr, `translateY(${lerp(280, -40, dIn)}px) rotate(${rot}deg) scale(${sc})`);
   op(dr, dIn * (1 - dOut));
   // cambio a tono melancólico (azul) hacia el final
-  op($('blue3'), lerp(0.7, 1, S(t, 23.5, 27.0)));
+  op($('blue3'), lerp(0.7, 1, S(t, AN.piano_in, 27.0)));
 }
 
 function s4(t) {
@@ -693,26 +722,30 @@ function s4(t) {
   const svg = $('s4').querySelector('svg');
   tr(svg, `scale(${lerp(1.06, 1.0, p)}) translateY(${lerp(-30, 0, p)}px)`);
   // Marcos entra
-  const ent = S(t, 28.2, 30.2);
+  const ent = S(t, 28.2, 30.1);
   op($('m4'), ent); op($('doorLight'), 1 - S(t, 33.0, 35.0));
   tr($('m4'), `translateX(${lerp(-160, 0, ent)}px)`);
-  // grabador en primer plano
-  const recIn = S(t, 29.7, 30.8), recOut = S(t, 34.6, 36.2);
+  // grabador en primer plano sincronizado con click y reproducción real
+  const recIn = S(t, AN.click - 0.90, AN.click + 0.08);
+  const recOut = S(t, L.s4_sofia_rec.end + 1.10, L.s4_sofia_rec.end + 2.40);
   tr($('rec'), `scale(${lerp(0.55, 1, recIn)}) rotate(${lerp(-8, -2, recIn)}deg)`);
   op($('rec'), recIn * (1 - recOut));
-  // REC parpadea y waveform activo durante la línea
+  // REC parpadea y waveform activo exactamente durante la voz del grabador
   const active = t >= L.s4_sofia_rec.start && t <= L.s4_sofia_rec.end;
-  op($('recDot'), active ? (0.35 + 0.65 * (Math.floor(t * 3) % 2)) : 0.5);
+  op($('recDot'), active ? (0.35 + 0.65 * (Math.floor(t * 4) % 2)) : 0.45);
   if (active) {
     [...$('wave').children].forEach((bar, i) => {
-      const h = 24 + Math.abs(Math.sin(t * (7 + i * 1.7) + i)) * 96;
+      const h = 26 + Math.abs(Math.sin(t * (9 + i * 1.9) + i)) * 98;
       bar.setAttribute('height', h); bar.setAttribute('y', 290 - h / 2);
     });
-  } else [...$('wave').children].forEach(b => b.setAttribute('height', 18));
-  // «¿Papá…?» — todo se congela
-  const qT = L.s4_sofia_q.start;
-  if (t >= qT) {
-    op($('k4a'), (0.3 + 0.7 * Math.abs(Math.sin(t * 2.2))) * S(t, qT, qT + 0.15));
+  } else {
+    [...$('wave').children].forEach(b => { b.setAttribute('height', 18); b.setAttribute('y', 281); });
+  }
+  // «¿Papá…?» — texto manuscrito sutil sincronizado con la voz (sin quedarse colgado)
+  const q0 = L.s4_sofia_q.start, q1 = L.s4_sofia_q.end;
+  if (t >= q0 && t <= q1 + 0.85) {
+    const qOp = S(t, q0, q0 + 0.12) * (1 - S(t, q1 + 0.30, q1 + 0.85));
+    op($('k4a'), qOp * (0.75 + 0.25 * Math.sin(t * 6)));
     tr($('m4'), `translateX(0px) rotate(${Math.sin(t * 3) * 0.6}deg)`);
   } else op($('k4a'), 0);
   op($('blue4'), 0.5 + 0.2 * S(t, 34, 40));
@@ -721,21 +754,23 @@ function s4(t) {
 function s5(t) {
   $('s5').style.opacity = sceneVis(t, 40.35, 51.0);
   if (t < 40.2 || t > 51.1) return;
-  const ts = Math.min(t, 49.2);   // congelamiento tras "la música se detiene"
+  const ts = Math.min(t, AN.piano_cut);   // congelamiento al cortarse la música
   const fig = $('sofiFig');
   // la figura se balancea / acerca
-  const app = S(ts, 40.4, 44.0);
+  const app = S(ts, 40.4, AN.jumpscare2 - 0.5);
   const sc = lerp(0.55, 1.0, app);
   tr(fig, `scale(${sc}) translateY(${Math.sin(ts * 1.4) * 8}px) rotate(${Math.sin(ts * 0.9) * 2}deg)`);
-  // levanta la cabeza
-  const head = S(ts, 42.4, 43.4);
   fig.style.transformOrigin = '540px 1330px';
+  // levanta e inclina la cabeza justo antes del jumpscare #2
+  const head = S(ts, L.s5_marcos_q.end + 0.15, AN.jumpscare2 - 0.35);
+  const sofiHead = $('sofiHead');
+  if (sofiHead) tr(sofiHead, `translateY(${lerp(6, -12, head)}px) rotate(${lerp(0, -14, head)}deg)`);
   // Marcos reacciona
-  const mq = L.s5_marcos_q.start;
-  tr($('m5'), `translateY(${t >= mq ? Math.sin(t * 2.4) * 5 : 0}px) scale(${lerp(1, 1.03, S(ts, 41.6, 43))})`);
+  const mq0 = L.s5_marcos_q.start, mq1 = L.s5_marcos_q.end;
+  tr($('m5'), `translateY(${t >= mq0 ? Math.sin(t * 2.4) * 5 : 0}px) scale(${lerp(1, 1.03, S(ts, mq0, mq1 + 0.6))})`);
   $('m5').style.transformOrigin = '540px 1800px';
-  op($('k5a'), t >= mq && t < mq + 1.6 ? Math.min(1, S(t, mq, mq + 0.2)) * (1 - S(t, mq + 1.2, mq + 1.6)) : 0);
-  tr($('k5a'), `scale(${lerp(1.3, 1, S(t, mq, mq + 0.3))})`);
+  op($('k5a'), t >= mq0 && t < mq1 + 0.65 ? S(t, mq0, mq0 + 0.14) * (1 - S(t, mq1 + 0.20, mq1 + 0.65)) : 0);
+  tr($('k5a'), `scale(${lerp(1.26, 1, S(t, mq0, mq0 + 0.25))})`);
   op($('halo'), 0.1 + 0.08 * Math.sin(ts * 3));
   // salto de luz
   op($('blue5'), 0.5 + 0.25 * rnd(Math.floor(ts * 9)));
@@ -746,88 +781,139 @@ function s5(t) {
     el.style.top = (350 + ((rnd(i * 23) * 1200 + ts * 20) % 1300)) + 'px';
     el.style.opacity = 0.2 + 0.2 * Math.abs(Math.sin(ts * 1.5 + i));
   }
-  // (el texto de la criatura lo lleva el subtítulo, sin duplicarlo)
 }
 
 function s6(t) {
-  $('s6').style.opacity = sceneVis(t, 51.0, 58.95, 0.05);
-  if (t < 50.9 || t > 59.0) return;
-  const p = seg(t, 51.0, 58.95);
+  $('s6').style.opacity = sceneVis(t, 51.0, AN.blackout - 0.05, 0.05);
+  if (t < 50.9 || t > AN.blackout) return;
+  const p = seg(t, 51.0, AN.blackout - 0.05);
   const svg = $('s6').querySelector('svg');
   // plano general: la cámara se aleja
   tr(svg, `scale(${lerp(1.14, 0.94, p)}) translateY(${lerp(0, 40, p)}px)`);
   svg.style.transformOrigin = '540px 1400px';
-  // sollozo
-  const cry = t >= L.s6_marcos.start && t <= L.s6_marcos.end ? Math.sin(t * 11) * 3 : 0;
+  // sollozo sincronizado con Marcos y respiraciones
+  const crying = (t >= L.s6_marcos.start && t <= AN.cry1 + 0.8) || (t >= AN.cry2 && t <= AN.cry2 + 0.8);
+  const cry = crying ? Math.sin(t * 11) * 3 : 0;
   tr($('embrace'), `translate(${cry}px, ${cry * 0.5}px)`);
-  // el arma cae
+  // el arma cae e impacta exactamente en 51.68s (sincronizado con gun_drop.wav)
   const gun = $('gun');
-  if (t >= 51.0 && t < 53.4) {
-    const gp = seg(t, 51.1, 51.75);
+  if (t >= 51.05 && t < 53.3) {
+    const gp = seg(t, 51.12, 51.68);
     tr(gun, `translate(${lerp(700, 760, gp)}px, ${lerp(1350, 1780, gp * gp)}px) rotate(${gp * 260}deg)`);
     op(gun, 1 - S(t, 52.6, 53.3));
   } else op(gun, 0);
   // la oscuridad envuelve todo
-  op($('dark'), S(t, 55.5, 58.9) * 0.75);
+  op($('dark'), S(t, 55.6, AN.blackout - 0.1) * 0.78);
   op($('warm6'), 0.5 * (1 - S(t, 54, 58.5)) + 0.12);
-  // (la línea final de Sofía la lleva el subtítulo, sin duplicarla)
 }
 
-/* ---------- subtítulos ---------- */
+/* ---------- subtítulos sincronizados palabra por palabra (karaoke sin solapamiento) ---------- */
+let _lastCueId = null;
+let _wordEls = [];
+
 function subs(t) {
   const el = $('sub0');
-  // los subtítulos nunca tapan los jumpscares
-  if ((t >= 16.55 && t <= 17.40) || (t >= 44.55 && t <= 47.05)) { op(el, 0); return; }
-  let cur = null;
-  for (const item of TL) {
-    if (t >= item.start - 0.08 && t <= item.end + 0.55) { cur = item; break; }
+  // los subtítulos nunca tapan los jumpscares ni el blackout final
+  const inJS1 = t >= AN.jumpscare1 - 0.05 && t <= AN.jumpscare1 + 0.78;
+  const inJS2 = t >= AN.jumpscare2 - 0.05 && t <= AN.jumpscare2 + 2.45;
+  if (inJS1 || inJS2 || t >= AN.blackout - 0.10) {
+    op(el, 0);
+    return;
   }
-  if (!cur || t >= 58.9) { op(el, 0); return; }
-  const a = Math.min(seg(t, cur.start - 0.08, cur.start + 0.12), 1 - seg(t, cur.end + 0.15, cur.end + 0.55));
-  el.textContent = cur.text;
-  el.className = 'line' + (cur.speaker === 'criatura' ? ' cri' : '');
-  op(el, clamp01(a));
+
+  let cur = null;
+  let curEnd = 0;
+  for (let i = 0; i < CUES.length; i++) {
+    const c = CUES[i];
+    const nextStart = i + 1 < CUES.length ? CUES[i + 1].start : AN.blackout - 0.15;
+    // Cola breve de lectura (máx 0.16s), recortada siempre antes de que empiece el siguiente cue
+    const visStart = c.start - 0.04;
+    const visEnd = Math.min(c.end + 0.16, nextStart - 0.03);
+    if (t >= visStart && t <= visEnd) {
+      cur = c;
+      curEnd = visEnd;
+      break;
+    }
+  }
+
+  if (!cur) {
+    op(el, 0);
+    return;
+  }
+
+  // Reconstruir spans solo cuando cambia de cue
+  if (_lastCueId !== cur.id) {
+    _lastCueId = cur.id;
+    el.innerHTML = '';
+    _wordEls = cur.words.map(wd => {
+      const sp = document.createElement('span');
+      sp.className = 'w future';
+      sp.textContent = wd.w;
+      el.appendChild(sp);
+      return sp;
+    });
+    const roleCls = cur.speaker === 'criatura' ? ' cri'
+      : cur.speaker === 'padre' ? ' padre'
+      : cur.speaker === 'sofia' ? ' sofia' : '';
+    el.className = 'line' + roleCls;
+  }
+
+  // Estado palabra por palabra sincronizado al milisegundo
+  const words = cur.words;
+  for (let i = 0; i < words.length; i++) {
+    const wd = words[i];
+    const sp = _wordEls[i];
+    const isLast = i === words.length - 1;
+    const activeEnd = isLast ? curEnd : Math.max(wd.end, words[i + 1].start - 0.01);
+    if (t < wd.start) sp.className = 'w future';
+    else if (t <= activeEnd) sp.className = 'w active';
+    else sp.className = 'w past';
+  }
+
+  const fadeIn = seg(t, cur.start - 0.04, cur.start + 0.07);
+  const fadeOut = 1 - seg(t, Math.max(cur.end, curEnd - 0.12), curEnd);
+  op(el, clamp01(Math.min(fadeIn, fadeOut)));
 }
 
 /* ---------- flash / jumpscares ---------- */
 function flashes(t) {
   const fl = $('flash');
+  const j1 = AN.jumpscare1, j2 = AN.jumpscare2;
   let o = 0, col = '#fff';
-  if (t >= 16.60 && t < 16.70) { o = 0.9; col = '#fff'; }
-  else if (t >= 16.70 && t < 16.84) { o = 0.55; col = '#b31212'; }
-  else if (t >= 44.60 && t < 44.72) { o = 0.95; col = '#fff'; }
-  else if (t >= 44.72 && t < 44.90) { o = 0.6; col = '#a00'; }
-  else if (t >= 45.30 && t < 45.38) { o = 0.45; col = '#fff'; }
-  else if (t >= 46.10 && t < 46.16) { o = 0.4; col = '#a00'; }
+  if (t >= j1 && t < j1 + 0.10) { o = 0.9; col = '#fff'; }
+  else if (t >= j1 + 0.10 && t < j1 + 0.24) { o = 0.55; col = '#b31212'; }
+  else if (t >= j2 && t < j2 + 0.12) { o = 0.95; col = '#fff'; }
+  else if (t >= j2 + 0.12 && t < j2 + 0.30) { o = 0.6; col = '#a00'; }
+  else if (t >= j2 + 0.70 && t < j2 + 0.78) { o = 0.45; col = '#fff'; }
+  else if (t >= j2 + 1.50 && t < j2 + 1.56) { o = 0.4; col = '#a00'; }
   fl.style.background = col; op(fl, o);
   // portazo: golpe oscuro
   const dk = $('dark');
-  const slam = (t >= 16.32 && t < 16.52) ? 0.55 * (1 - seg(t, 16.32, 16.52)) : 0;
+  const slam = (t >= AN.slam && t < AN.slam + 0.20) ? 0.55 * (1 - seg(t, AN.slam, AN.slam + 0.20)) : 0;
   if (t < 55) op(dk, slam);
 }
 
 function faces(t) {
   const f1 = $('face1'), f2 = $('face2');
-  // cara 1: 16.60 - 17.35
-  if (t >= 16.60 && t < 17.35) {
-    const p = seg(t, 16.60, 17.35);
-    op(f1, 1 - S(t, 17.1, 17.35));
-    const zoom = lerp(1.35, 1.02, S(t, 16.60, 16.95));
+  const j1 = AN.jumpscare1, j2 = AN.jumpscare2;
+  // cara 1: j1 .. j1 + 0.75
+  if (t >= j1 && t < j1 + 0.75) {
+    op(f1, 1 - S(t, j1 + 0.50, j1 + 0.75));
+    const zoom = lerp(1.35, 1.02, S(t, j1, j1 + 0.35));
     const sx = 1 + Math.sin(t * 60) * 0.03, sy = 1 + Math.cos(t * 47) * 0.03;
     tr(f1.querySelector('svg'), `scale(${zoom * sx}, ${zoom * sy}) rotate(${Math.sin(t * 33) * 1.5}deg)`);
     const jaw = $('creJaw');
-    if (jaw) tr(jaw, `translateY(${lerp(60, 170, S(t, 16.62, 16.85))}px) rotate(${6 + Math.sin(t * 20) * 3}deg)`);
+    if (jaw) tr(jaw, `translateY(${lerp(60, 170, S(t, j1 + 0.02, j1 + 0.25))}px) rotate(${6 + Math.sin(t * 20) * 3}deg)`);
   } else op(f1, 0);
-  // cara 2 (Sofía): 44.60 - 47.00
-  if (t >= 44.60 && t < 47.00) {
-    const p = seg(t, 44.60, 47.00);
-    op(f2, t < 46.7 ? 1 : 1 - S(t, 46.7, 47.0));
-    const zoom = t < 45.2 ? lerp(1.5, 1.05, S(t, 44.6, 45.2)) : lerp(1.05, 1.18, S(t, 45.2, 46.9));
-    const twist = t < 46.2 ? Math.sin(t * 26) * 4 : Math.sin(t * 6) * 1.2;
-    tr(f2.querySelector('svg'), `scale(${zoom}) rotate(${twist}deg) skewX(${Math.sin(t * 19) * (t < 46.2 ? 5 : 1)}deg)`);
+  // cara 2 (Sofía): j2 .. j2 + 2.40
+  if (t >= j2 && t < j2 + 2.40) {
+    op(f2, t < j2 + 2.10 ? 1 : 1 - S(t, j2 + 2.10, j2 + 2.40));
+    const zoom = t < j2 + 0.60 ? lerp(1.5, 1.05, S(t, j2, j2 + 0.60)) : lerp(1.05, 1.18, S(t, j2 + 0.60, j2 + 2.30));
+    const twist = t < j2 + 1.60 ? Math.sin(t * 26) * 4 : Math.sin(t * 6) * 1.2;
+    tr(f2.querySelector('svg'), `scale(${zoom}) rotate(${twist}deg) skewX(${Math.sin(t * 19) * (t < j2 + 1.60 ? 5 : 1)}deg)`);
     const jaw = $('sofiJaw');
     if (jaw) {
-      const open = t < 45.0 ? S(t, 44.62, 44.85) : (t < 46.3 ? 0.75 + 0.25 * Math.sin(t * 22) : 0.6);
+      const open = t < j2 + 0.40 ? S(t, j2 + 0.02, j2 + 0.25) : (t < j2 + 1.70 ? 0.75 + 0.25 * Math.sin(t * 22) : 0.6);
       tr(jaw, `translateY(${open * 190}px) rotate(${open * 9}deg)`);
     }
   } else op(f2, 0);
@@ -845,25 +931,22 @@ window.__seek = function (t) {
   tr($('cam'), `translate(${cx}px, ${cy}px) rotate(${rot}deg) scale(${1 + a * 0.0016})`);
   s1(t); s2(t); s3(t); s4(t); s5(t); s6(t);
   faces(t); flashes(t); subs(t);
-  // grano
-  const g = $('grain');
-  g.style.backgroundImage = `url(${grainURLs[f % 6]})`;
-  g.style.backgroundPosition = `${(f * 37) % 256}px ${(f * 61) % 256}px`;
+  // grano (solo desplaza backgroundPosition)
+  $('grain').style.backgroundPosition = `${(f * 37) % 256}px ${(f * 61) % 256}px`;
   // corte a negro final + texto
   const ft = $('finaltext');
-  if (t >= 58.95) {
+  if (t >= AN.blackout - 0.05) {
     op($('stage'), 1);
     $('s6').style.opacity = 0;
-    const o = S(t, 59.05, 59.5);
+    const o = S(t, AN.blackout + 0.05, AN.blackout + 0.50);
     op(ft, o);
     tr(ft, `translateY(${lerp(24, 0, o)}px)`);
-    op($('dark'), 1); // negro total detrás
+    op($('dark'), 1);
     op($('vig'), 0);
   } else {
     op(ft, 0);
     op($('vig'), 1);
   }
-  // stage visible siempre
   op($('stage'), 1);
 };
 window.__READY = true;

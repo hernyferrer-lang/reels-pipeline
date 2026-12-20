@@ -1,53 +1,52 @@
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const timeline = readFileSync(path.join(ROOT, 'timeline.json'), 'utf8');
+const timelineStr = readFileSync(path.join(ROOT, 'timeline.json'), 'utf8');
+const tl = JSON.parse(timelineStr);
 const tpl = readFileSync(path.join(ROOT, 'template', 'reel.html'), 'utf8');
-writeFileSync(path.join(ROOT, '.build', 'index.html'), tpl.replace('__TIMELINE__', timeline));
+mkdirSync(path.join(ROOT, '.build'), { recursive: true });
+mkdirSync(path.join(ROOT, 'preview'), { recursive: true });
+writeFileSync(path.join(ROOT, '.build', 'index.html'), tpl.replace('__TIMELINE__', timelineStr));
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 await page.goto('file:///' + path.join(ROOT, '.build', 'index.html').replace(/\\/g, '/'));
+await page.evaluate(() => document.fonts.ready);
 await page.waitForFunction('window.__READY === true');
 
 async function probe(t, extra) {
   const info = await page.evaluate(({ tt, extra }) => {
     window.__seek(tt);
+    const g = (id) => document.getElementById(id);
+    const opOf = (id) => (g(id) ? getComputedStyle(g(id)).opacity : 'N/A');
     const out = {
-      flashOp: getComputedStyle(document.getElementById('flash')).opacity,
-      flashBg: getComputedStyle(document.getElementById('flash')).backgroundColor,
-      face1Op: getComputedStyle(document.getElementById('face1')).opacity,
-      face2Op: getComputedStyle(document.getElementById('face2')).opacity,
-      subOp: getComputedStyle(document.getElementById('sub0')).opacity,
-      subTxt: document.getElementById('sub0').textContent.slice(0, 30),
+      flashOp: opOf('flash'),
+      face1Op: opOf('face1'),
+      face2Op: opOf('face2'),
+      subOp: opOf('sub0'),
+      subTxt: g('sub0').textContent.slice(0, 40),
+      activeWord: [...g('sub0').querySelectorAll('.w.active')].map((el) => el.textContent).join(' '),
     };
     if (extra) {
-      out.doorInterior = getComputedStyle(document.getElementById('doorInterior')).opacity;
-      out.doorLeaf = document.getElementById('doorLeaf').style.transform || '(none)';
-      out.k2a = getComputedStyle(document.getElementById('k2a')).opacity;
-      out.k2b = getComputedStyle(document.getElementById('k2b')).opacity;
-      out.k5b = getComputedStyle(document.getElementById('k5b')).opacity;
-      out.m2arm = document.getElementById('m2arm').style.transform || '(none)';
+      out.doorInterior = opOf('doorInterior');
+      out.doorLeaf = g('doorLeaf').style.transform || '(none)';
+      out.k2a = opOf('k2a');
+      out.k2b = opOf('k2b');
+      out.m2arm = g('m2arm').style.transform || '(none)';
     }
     return out;
   }, { tt: t, extra });
   console.log(t, JSON.stringify(info));
 }
 
-await probe(8.2, true);
-await probe(16.62, false);
-await probe(16.65, false);
-await probe(16.75, false);
-await probe(44.65, false);
-
-// screenshots de verificación
-await page.evaluate(() => window.__seek(8.2));
-await page.screenshot({ path: path.join(ROOT, 'preview', 'dbg_8_2.png') });
-await page.evaluate(() => window.__seek(16.65));
-await page.screenshot({ path: path.join(ROOT, 'preview', 'dbg_16_65.png') });
+const an = tl.anchors;
+await probe(an.door_open + 0.1, true);
+await probe(an.slam + 0.05, true);
+await probe(an.jumpscare1 + 0.05, false);
+await probe(an.jumpscare2 + 0.10, false);
 
 await browser.close();
 console.log('done');
