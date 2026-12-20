@@ -1,0 +1,32 @@
+<!-- ===== ESCENA 3 — LA SUBIDA Y EL DIBUJO ===== -->
+<div class="scene" id="s3">
+  <img class="art" id="img3a" src="../assets/img/s3_stairs.jpg" alt="">
+  <img class="art" id="img3b" src="../assets/img/s3_drawing.jpg" alt="" style="opacity:0">
+  <div class="abs" id="blue3" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 88% 60% at 45% 42%, rgba(65,125,210,0.28), transparent 75%);opacity:0.45"></div>
+  <div class="fog" id="f3a" style="left:-180px;top:1160px;width:1040px;height:480px"></div>
+  <div class="dust" id="d7"></div><div class="dust" id="d8"></div><div class="dust" id="d9"></div>
+</div>
+<script>
+/* ---------- ESCENA 3: PERSECUCIÓN EN ESCALERAS + DIBUJO ---------- */
+function s3(t) {
+  $('s3').style.opacity = sceneVis(t, S3_START, S4_START, 0.14);
+  if (t < S3_START - 0.18 || t > S4_START + 0.18) return;
+  const drawSwitch = L.s3_marcos.start - 0.65;
+  const blend = S(t, drawSwitch, drawSwitch + 0.75);
+
+  // Parte A: escaleras en persecución (pan ascendente + bob de carrera)
+  const runP = seg(t, S3_START, drawSwitch + 0.4);
+  const bob = Math.sin(t * 14) * 10 * (1 - blend);
+  tr($('img3a'), `scale(${lerp(1.08, 1.19, runP)}) translate(${lerp(14, -18, runP)}px, ${lerp(36, -34, runP) + bob}px)`);
+  op($('img3a'), 1 - blend);
+
+  // Parte B: close-up del dibujo "Papá y Sofi" con respiración emocionada
+  const dp = S(t, drawSwitch, S4_START - 0.2);
+  tr($('img3b'), `scale(${lerp(1.02, 1.14, dp)}) translate(${Math.sin(t * 1.1) * 5}px, ${lerp(14, -16, dp)}px) rotate(${lerp(-1.2, 0.8, dp)}deg)`);
+  op($('img3b'), blend);
+
+  op($('blue3'), lerp(0.32, 0.52, blend) + 0.12 * rnd(Math.floor(t * 8)) * (1 - blend));
+  tr($('f3a'), `translateX(${Math.sin(t * 0.6) * 130}px)`);
+  moveParticles([7, 8, 9], t, 22);
+}
+</script>

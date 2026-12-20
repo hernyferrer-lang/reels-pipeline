@@ -1,0 +1,95 @@
+/* style-base.css — variables y capas compartidas por todas las escenas.
+   Lo inyecta build.mjs en .build/index.html. Editalo acá, no en reel.html. */
+@font-face { font-family:'Anton'; src:url('../assets/fonts/Anton-Regular.ttf') format('truetype'); }
+@font-face { font-family:'Oswald'; src:url('../assets/fonts/Oswald.ttf') format('truetype'); font-weight:200 700; }
+@font-face { font-family:'Caveat'; src:url('../assets/fonts/Caveat.ttf') format('truetype'); font-weight:400 700; }
+@font-face { font-family:'SpecialElite'; src:url('../assets/fonts/SpecialElite-Regular.ttf') format('truetype'); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#stage { position:absolute; inset:0; background:#000; overflow:hidden; }
+#cam { position:absolute; inset:-60px; will-change:transform; }
+.scene { position:absolute; left:60px; top:60px; width:1080px; height:1920px; overflow:hidden; opacity:0; background:#000; }
+.abs { position:absolute; }
+.art { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 50%; will-change:transform,filter,opacity; }
+
+/* ---------- capas globales de horror & cine ---------- */
+.js-layer { position:absolute; inset:0; opacity:0; z-index:40; overflow:hidden; background:#000; }
+.js-layer img { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 45%; }
+.js-rgb { mix-blend-mode:screen; opacity:0; pointer-events:none; }
+.js-r { filter:sepia(1) saturate(7) hue-rotate(-50deg) brightness(0.95); }
+.js-b { filter:sepia(1) saturate(6) hue-rotate(155deg) brightness(0.9); }
+
+#flash { position:absolute; inset:0; opacity:0; z-index:50; background:#fff; pointer-events:none; }
+#dark { position:absolute; inset:0; opacity:0; z-index:51; background:#000; pointer-events:none; }
+#bottomGrad { position:absolute; left:0; right:0; bottom:0; height:640px; z-index:55; pointer-events:none;
+  background:linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.52) 48%, rgba(0,0,0,0) 100%); }
+#vig { position:absolute; inset:0; z-index:59; pointer-events:none;
+  background:radial-gradient(ellipse 74% 64% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.52) 78%, rgba(0,0,0,0.92) 100%); }
+#grain { position:absolute; inset:0; z-index:60; opacity:.09; mix-blend-mode:overlay; background-repeat:repeat; pointer-events:none; }
+#scanlines { position:absolute; inset:0; z-index:61; opacity:.05; pointer-events:none;
+  background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 4px); }
+
+/* ---------- subtítulos karaoke centrados en zona segura Reels ---------- */
+#subs { position:absolute; left:0; top:1465px; width:1080px; padding:0 76px; z-index:70; display:flex; justify-content:center; pointer-events:none; }
+#subs .line {
+  display:inline-block; max-width:920px; font-family:'Oswald'; font-weight:500; font-size:56px; line-height:1.28;
+  color:#fff; text-align:center; letter-spacing:0.8px; opacity:0;
+  padding:13px 30px; border-radius:16px;
+  background:rgba(4,4,8,0.62); border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 10px 34px rgba(0,0,0,0.62);
+  text-shadow:0 3px 0 #000, 0 0 18px #000, 0 0 6px #000;
+}
+#subs .line .w { display:inline-block; margin:0 6px; }
+#subs .line .w.past { color:#f5f3ed; opacity:0.95; }
+#subs .line .w.active { color:#ffe066; opacity:1; transform:scale(1.07); text-shadow:0 3px 0 #000, 0 0 24px rgba(255,224,102,0.62), 0 0 8px #000; }
+#subs .line .w.future { color:#d4d2cc; opacity:0.46; }
+#subs .line.vecino .w.active { color:#ff6464; text-shadow:0 3px 0 #000, 0 0 24px rgba(255,75,75,0.68), 0 0 8px #000; }
+#subs .line.cri .w.past { color:#f4e2ac; }
+#subs .line.cri .w.active { color:#ffd85c; text-shadow:0 3px 0 #000, 0 0 26px rgba(255,204,68,0.72), 0 0 8px #000; }
+#subs .line.sofia .w.past { color:#e8eeff; }
+#subs .line.sofia .w.active { color:#a8d4ff; text-shadow:0 3px 0 #000, 0 0 24px rgba(145,200,255,0.65), 0 0 8px #000; }
+
+#finaltext {
+  position:absolute; left:90px; top:830px; width:900px; z-index:80; text-align:center;
+  font-family:'SpecialElite'; font-size:58px; color:#d8d2c8; opacity:0; letter-spacing:2px; line-height:1.58;
+  text-shadow:0 0 28px rgba(255,255,255,0.12);
+}
+
+/* ---------- tipografía cinética (solo tercio superior, 0 colisiones) ---------- */
+.k {
+  position:absolute; left:0; width:1080px; text-align:center; font-family:'Anton'; color:#f5f2eb;
+  opacity:0; z-index:30; pointer-events:none;
+  text-shadow:0 8px 30px rgba(0,0,0,0.92), 0 3px 0 #000;
+}
+
+/* ---------- atmósfera 2.5D ---------- */
+.fog { position:absolute; border-radius:50%; filter:blur(95px); opacity:.22; background:#8a96a3; pointer-events:none; }
+.fog-red { background:#7d1c1c; opacity:.20; }
+.dust { position:absolute; width:6px; height:6px; border-radius:50%; background:#d9d4c7; opacity:.35; pointer-events:none; box-shadow:0 0 8px rgba(255,245,220,0.45); }
+.ember { position:absolute; width:5px; height:5px; border-radius:50%; background:#ff5a36; opacity:.45; pointer-events:none; box-shadow:0 0 10px rgba(255,70,40,0.8); }
+
+/* ---------- grabador interactivo escena 4 ---------- */
+#recCard {
+  position:absolute; left:240px; top:380px; width:600px; height:510px; opacity:0; z-index:26;
+  border-radius:36px; padding:34px 36px;
+  background:linear-gradient(155deg, rgba(22,24,32,0.94) 0%, rgba(10,12,18,0.96) 100%);
+  border:2px solid rgba(130,150,185,0.22);
+  box-shadow:0 28px 80px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.10);
+  transform-origin:50% 50%;
+}
+.rec-screen {
+  width:100%; height:235px; border-radius:20px; padding:22px 26px;
+  background:radial-gradient(ellipse 90% 80% at 50% 50%, #0d2219 0%, #060f0c 100%);
+  border:2px solid rgba(72,220,136,0.22);
+  box-shadow:inset 0 0 28px rgba(0,0,0,0.85);
+}
+.rec-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+.rec-badge { display:flex; align-items:center; gap:14px; font-family:'Oswald'; font-size:34px; letter-spacing:5px; color:#ff5454; }
+.rec-dot { width:22px; height:22px; border-radius:50%; background:#ff2e2e; box-shadow:0 0 18px #ff2e2e; }
+.rec-time { font-family:'SpecialElite'; font-size:32px; color:#7de8a8; letter-spacing:3px; }
+.rec-meta { display:flex; justify-content:space-between; align-items:center; margin-top:26px; font-family:'Oswald'; font-size:26px; letter-spacing:3px; color:#8f9bb0; }
+.rec-speaker-grill {
+  margin-top:28px; display:grid; grid-template-columns:repeat(9, 1fr); gap:18px; padding:18px 28px;
+  background:rgba(0,0,0,0.42); border-radius:18px;
+}
+.rec-hole { width:14px; height:14px; border-radius:50%; background:#06070a; box-shadow:inset 0 2px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.06); margin:auto; }

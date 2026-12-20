@@ -1,0 +1,24 @@
+<!-- ===== ESCENA 6 — EL ABRAZO FINAL ===== -->
+<div class="scene" id="s6">
+  <img class="art" id="img6" src="../assets/img/s6_embrace.jpg" alt="">
+  <div class="abs" id="warm6" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 68% 50% at 52% 48%, rgba(225,168,72,0.24), transparent 72%);opacity:0.5"></div>
+  <div class="dust" id="d16"></div><div class="dust" id="d17"></div><div class="dust" id="d18"></div>
+</div>
+<script>
+/* ---------- ESCENA 6: EL ABRAZO FINAL ---------- */
+function s6(t) {
+  $('s6').style.opacity = sceneVis(t, S6_START, BLACKOUT - 0.04, 0.14);
+  if (t < S6_START - 0.18 || t > BLACKOUT) return;
+  const p = seg(t, S6_START, BLACKOUT - 0.05);
+  // Pull-back lento y devastador mientras la oscuridad los envuelve
+  const sc = lerp(1.16, 1.00, smooth(p));
+  const crying = (t >= L.s6_marcos.start && t <= (AN.cry1 || 54.5) + 0.7) || (t >= (AN.cry2 || 58.0) && t <= BLACKOUT);
+  const sobX = crying ? Math.sin(t * 10) * 2.2 : 0;
+  tr($('img6'), `scale(${sc}) translate(${sobX}px, ${lerp(-18, 10, p)}px)`);
+  const fadeDark = S(t, 56.2, BLACKOUT - 0.08);
+  $('img6').style.filter = `brightness(${lerp(1.04, 0.36, fadeDark)}) contrast(1.08)`;
+  op($('warm6'), lerp(0.55, 0.08, fadeDark) * (0.9 + 0.1 * Math.sin(t * 2.4)));
+  op($('dark'), fadeDark * 0.82);
+  moveParticles([16, 17, 18], t, 14);
+}
+</script>

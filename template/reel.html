@@ -3,196 +3,15 @@
 <head>
 <meta charset="utf-8">
 <style>
-@font-face { font-family:'Anton'; src:url('../assets/fonts/Anton-Regular.ttf') format('truetype'); }
-@font-face { font-family:'Oswald'; src:url('../assets/fonts/Oswald.ttf') format('truetype'); font-weight:200 700; }
-@font-face { font-family:'Caveat'; src:url('../assets/fonts/Caveat.ttf') format('truetype'); font-weight:400 700; }
-@font-face { font-family:'SpecialElite'; src:url('../assets/fonts/SpecialElite-Regular.ttf') format('truetype'); }
-* { margin:0; padding:0; box-sizing:border-box; }
-html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
-#stage { position:absolute; inset:0; background:#000; overflow:hidden; }
-#cam { position:absolute; inset:-60px; will-change:transform; }
-.scene { position:absolute; left:60px; top:60px; width:1080px; height:1920px; overflow:hidden; opacity:0; background:#000; }
-.abs { position:absolute; }
-.art { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 50%; will-change:transform,filter,opacity; }
-
-/* ---------- capas globales de horror & cine ---------- */
-.js-layer { position:absolute; inset:0; opacity:0; z-index:40; overflow:hidden; background:#000; }
-.js-layer img { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 45%; }
-.js-rgb { mix-blend-mode:screen; opacity:0; pointer-events:none; }
-.js-r { filter:sepia(1) saturate(7) hue-rotate(-50deg) brightness(0.95); }
-.js-b { filter:sepia(1) saturate(6) hue-rotate(155deg) brightness(0.9); }
-
-#flash { position:absolute; inset:0; opacity:0; z-index:50; background:#fff; pointer-events:none; }
-#dark { position:absolute; inset:0; opacity:0; z-index:51; background:#000; pointer-events:none; }
-#bottomGrad { position:absolute; left:0; right:0; bottom:0; height:640px; z-index:55; pointer-events:none;
-  background:linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.52) 48%, rgba(0,0,0,0) 100%); }
-#vig { position:absolute; inset:0; z-index:59; pointer-events:none;
-  background:radial-gradient(ellipse 74% 64% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.52) 78%, rgba(0,0,0,0.92) 100%); }
-#grain { position:absolute; inset:0; z-index:60; opacity:.09; mix-blend-mode:overlay; background-repeat:repeat; pointer-events:none; }
-#scanlines { position:absolute; inset:0; z-index:61; opacity:.05; pointer-events:none;
-  background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 4px); }
-
-/* ---------- subtítulos karaoke centrados en zona segura Reels ---------- */
-#subs { position:absolute; left:0; top:1465px; width:1080px; padding:0 76px; z-index:70; display:flex; justify-content:center; pointer-events:none; }
-#subs .line {
-  display:inline-block; max-width:920px; font-family:'Oswald'; font-weight:500; font-size:56px; line-height:1.28;
-  color:#fff; text-align:center; letter-spacing:0.8px; opacity:0;
-  padding:13px 30px; border-radius:16px;
-  background:rgba(4,4,8,0.62); border:1px solid rgba(255,255,255,0.08);
-  box-shadow:0 10px 34px rgba(0,0,0,0.62);
-  text-shadow:0 3px 0 #000, 0 0 18px #000, 0 0 6px #000;
-}
-#subs .line .w { display:inline-block; margin:0 6px; }
-#subs .line .w.past { color:#f5f3ed; opacity:0.95; }
-#subs .line .w.active { color:#ffe066; opacity:1; transform:scale(1.07); text-shadow:0 3px 0 #000, 0 0 24px rgba(255,224,102,0.62), 0 0 8px #000; }
-#subs .line .w.future { color:#d4d2cc; opacity:0.46; }
-#subs .line.vecino .w.active { color:#ff6464; text-shadow:0 3px 0 #000, 0 0 24px rgba(255,75,75,0.68), 0 0 8px #000; }
-#subs .line.cri .w.past { color:#f4e2ac; }
-#subs .line.cri .w.active { color:#ffd85c; text-shadow:0 3px 0 #000, 0 0 26px rgba(255,204,68,0.72), 0 0 8px #000; }
-#subs .line.sofia .w.past { color:#e8eeff; }
-#subs .line.sofia .w.active { color:#a8d4ff; text-shadow:0 3px 0 #000, 0 0 24px rgba(145,200,255,0.65), 0 0 8px #000; }
-
-#finaltext {
-  position:absolute; left:90px; top:830px; width:900px; z-index:80; text-align:center;
-  font-family:'SpecialElite'; font-size:58px; color:#d8d2c8; opacity:0; letter-spacing:2px; line-height:1.58;
-  text-shadow:0 0 28px rgba(255,255,255,0.12);
-}
-
-/* ---------- tipografía cinética (solo tercio superior, 0 colisiones) ---------- */
-.k {
-  position:absolute; left:0; width:1080px; text-align:center; font-family:'Anton'; color:#f5f2eb;
-  opacity:0; z-index:30; pointer-events:none;
-  text-shadow:0 8px 30px rgba(0,0,0,0.92), 0 3px 0 #000;
-}
-
-/* ---------- atmósfera 2.5D ---------- */
-.fog { position:absolute; border-radius:50%; filter:blur(95px); opacity:.22; background:#8a96a3; pointer-events:none; }
-.fog-red { background:#7d1c1c; opacity:.20; }
-.dust { position:absolute; width:6px; height:6px; border-radius:50%; background:#d9d4c7; opacity:.35; pointer-events:none; box-shadow:0 0 8px rgba(255,245,220,0.45); }
-.ember { position:absolute; width:5px; height:5px; border-radius:50%; background:#ff5a36; opacity:.45; pointer-events:none; box-shadow:0 0 10px rgba(255,70,40,0.8); }
-
-/* ---------- grabador interactivo escena 4 ---------- */
-#recCard {
-  position:absolute; left:240px; top:380px; width:600px; height:510px; opacity:0; z-index:26;
-  border-radius:36px; padding:34px 36px;
-  background:linear-gradient(155deg, rgba(22,24,32,0.94) 0%, rgba(10,12,18,0.96) 100%);
-  border:2px solid rgba(130,150,185,0.22);
-  box-shadow:0 28px 80px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.10);
-  transform-origin:50% 50%;
-}
-.rec-screen {
-  width:100%; height:235px; border-radius:20px; padding:22px 26px;
-  background:radial-gradient(ellipse 90% 80% at 50% 50%, #0d2219 0%, #060f0c 100%);
-  border:2px solid rgba(72,220,136,0.22);
-  box-shadow:inset 0 0 28px rgba(0,0,0,0.85);
-}
-.rec-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
-.rec-badge { display:flex; align-items:center; gap:14px; font-family:'Oswald'; font-size:34px; letter-spacing:5px; color:#ff5454; }
-.rec-dot { width:22px; height:22px; border-radius:50%; background:#ff2e2e; box-shadow:0 0 18px #ff2e2e; }
-.rec-time { font-family:'SpecialElite'; font-size:32px; color:#7de8a8; letter-spacing:3px; }
-.rec-meta { display:flex; justify-content:space-between; align-items:center; margin-top:26px; font-family:'Oswald'; font-size:26px; letter-spacing:3px; color:#8f9bb0; }
-.rec-speaker-grill {
-  margin-top:28px; display:grid; grid-template-columns:repeat(9, 1fr); gap:18px; padding:18px 28px;
-  background:rgba(0,0,0,0.42); border-radius:18px;
-}
-.rec-hole { width:14px; height:14px; border-radius:50%; background:#06070a; box-shadow:inset 0 2px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.06); margin:auto; }
+/* style-base inyectado por build.mjs desde template/style-base.css */
+__STYLE__
 </style>
 </head>
 <body>
 <div id="stage">
   <div id="cam">
 
-  <!-- ================= ESCENA 1 — VEINTE MINUTOS ================= -->
-  <div class="scene" id="s1">
-    <img class="art" id="img1" src="../assets/img/s1_corridor.jpg" alt="">
-    <div class="abs" id="red1" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 95% 58% at 54% 24%, rgba(220,24,24,0.46), rgba(140,8,8,0.14) 55%, transparent 78%);opacity:0.45"></div>
-    <div class="abs" id="beam1" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 36% 24% at 62% 46%, rgba(255,244,214,0.22), transparent 72%);opacity:0.65"></div>
-    <div class="fog fog-red" id="f1a" style="left:-260px;top:760px;width:980px;height:460px"></div>
-    <div class="fog" id="f1b" style="left:440px;top:1080px;width:860px;height:420px"></div>
-    <div class="ember" id="d1"></div><div class="ember" id="d2"></div><div class="dust" id="d3"></div>
-    <div class="dust" id="d4"></div><div class="dust" id="d5"></div><div class="ember" id="d6"></div>
-    <div class="k" id="k1a" style="top:195px;font-size:168px;color:#d81b1b;letter-spacing:4px">20 MINUTOS</div>
-    <div class="k" id="k1b" style="top:210px;font-size:150px;color:#f0c44d;letter-spacing:6px">PISO 14</div>
-  </div>
-
-  <!-- ================= ESCENA 2 — EL REFUGIO CERRADO ================= -->
-  <div class="scene" id="s2">
-    <img class="art" id="img2" src="../assets/img/s2_door.jpg" alt="">
-    <div class="abs" id="warm2" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 46% 52% at 74% 40%, rgba(255,176,72,0.34), transparent 72%);opacity:0.25"></div>
-    <div class="abs" id="red2" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 80% 55% at 24% 42%, rgba(180,18,18,0.24), transparent 70%);opacity:0.3"></div>
-    <div class="abs" id="slamWipe" style="inset:0;background:#020203;opacity:0;transform-origin:100% 50%"></div>
-    <div class="k" id="k2a" style="top:185px;font-size:146px;color:#d61a1a;letter-spacing:4px">¡INFECTADO!</div>
-  </div>
-
-  <!-- ================= ESCENA 3 — LA SUBIDA Y EL DIBUJO ================= -->
-  <div class="scene" id="s3">
-    <img class="art" id="img3a" src="../assets/img/s3_stairs.jpg" alt="">
-    <img class="art" id="img3b" src="../assets/img/s3_drawing.jpg" alt="" style="opacity:0">
-    <div class="abs" id="blue3" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 88% 60% at 45% 42%, rgba(65,125,210,0.28), transparent 75%);opacity:0.45"></div>
-    <div class="fog" id="f3a" style="left:-180px;top:1160px;width:1040px;height:480px"></div>
-    <div class="dust" id="d7"></div><div class="dust" id="d8"></div><div class="dust" id="d9"></div>
-  </div>
-
-  <!-- ================= ESCENA 4 — LA HABITACIÓN 14B ================= -->
-  <div class="scene" id="s4">
-    <img class="art" id="img4" src="../assets/img/s4_room.jpg" alt="">
-    <div class="abs" id="blue4" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 85% 58% at 62% 38%, rgba(88,118,210,0.22), transparent 75%);opacity:0.45"></div>
-    <div class="dust" id="d10"></div><div class="dust" id="d11"></div><div class="dust" id="d12"></div>
-    <!-- Grabador interactivo animado -->
-    <div id="recCard">
-      <div class="rec-screen">
-        <div class="rec-top">
-          <div class="rec-badge"><div class="rec-dot" id="recDot"></div><span>PLAY</span></div>
-          <div class="rec-time" id="recTime">00:00</div>
-        </div>
-        <svg width="472" height="122" viewBox="0 0 472 122">
-          <g id="wave" fill="#46e68a">
-            <rect x="8"   y="50" width="22" height="22" rx="11"/>
-            <rect x="44"  y="50" width="22" height="22" rx="11"/>
-            <rect x="80"  y="50" width="22" height="22" rx="11"/>
-            <rect x="116" y="50" width="22" height="22" rx="11"/>
-            <rect x="152" y="50" width="22" height="22" rx="11"/>
-            <rect x="188" y="50" width="22" height="22" rx="11"/>
-            <rect x="224" y="50" width="22" height="22" rx="11"/>
-            <rect x="260" y="50" width="22" height="22" rx="11"/>
-            <rect x="296" y="50" width="22" height="22" rx="11"/>
-            <rect x="332" y="50" width="22" height="22" rx="11"/>
-            <rect x="368" y="50" width="22" height="22" rx="11"/>
-            <rect x="404" y="50" width="22" height="22" rx="11"/>
-            <rect x="440" y="50" width="22" height="22" rx="11"/>
-          </g>
-        </svg>
-      </div>
-      <div class="rec-meta">
-        <span>NOTA DE VOZ #04</span>
-        <span>HAB. 14B</span>
-      </div>
-      <div class="rec-speaker-grill">
-        <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
-        <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
-        <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
-        <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
-        <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
-        <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
-      </div>
-    </div>
-    <div class="k" id="k4a" style="top:260px;font-size:122px;color:#e8dfc2;font-family:'Caveat';font-weight:700;letter-spacing:2px">Papá…</div>
-  </div>
-
-  <!-- ================= ESCENA 5 — EL REENCUENTRO ================= -->
-  <div class="scene" id="s5">
-    <img class="art" id="img5" src="../assets/img/s5_reunion.jpg" alt="">
-    <div class="abs" id="bulb5" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 36% 42% at 50% 34%, rgba(190,224,255,0.28), transparent 72%);opacity:0.45"></div>
-    <div class="fog" id="f5a" style="left:-200px;top:980px;width:960px;height:420px;opacity:0.18"></div>
-    <div class="dust" id="d13"></div><div class="dust" id="d14"></div><div class="dust" id="d15"></div>
-  </div>
-
-  <!-- ================= ESCENA 6 — EL ABRAZO FINAL ================= -->
-  <div class="scene" id="s6">
-    <img class="art" id="img6" src="../assets/img/s6_embrace.jpg" alt="">
-    <div class="abs" id="warm6" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 68% 50% at 52% 48%, rgba(225,168,72,0.24), transparent 72%);opacity:0.5"></div>
-    <div class="dust" id="d16"></div><div class="dust" id="d17"></div><div class="dust" id="d18"></div>
-  </div>
+__SCENE_MARKUP__
 
   </div><!-- /cam -->
 
@@ -221,6 +40,7 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 </div>
 
 <script>
+/* ================= TIMELINE + HELPERS ================= */
 const RAW_TL = __TIMELINE__;
 const LINES = Array.isArray(RAW_TL) ? RAW_TL : RAW_TL.lines;
 const CUES = Array.isArray(RAW_TL) ? [] : RAW_TL.cues;
@@ -250,7 +70,8 @@ const tr = (el, v) => { el.style.transform = v; };
   $('grain').style.backgroundImage = `url(${c.toDataURL()})`;
 })();
 
-/* ================= TIMING MAESTRO ================= */
+/* ================= TIMING MAESTRO =================
+   Ventanas validadas por build.mjs contra scenes.json */
 const S2_START = Math.min(7.55, (AN.knocks || 7.72) - 0.16);
 const S3_START = (AN.jumpscare1 || 15.08) + 0.48;
 const S4_START = 27.65;
@@ -306,170 +127,14 @@ function moveParticles(ids, t, speedY = 26, yMin = 240, ySpan = 1350) {
     el.style.opacity = 0.16 + 0.34 * Math.abs(Math.sin(t * 2.1 + i));
   }
 }
+</script>
 
-/* ---------- ESCENA 1: PASILLO EN CUARENTENA ---------- */
-function s1(t) {
-  $('s1').style.opacity = sceneVis(t, -0.2, S2_START, 0.12);
-  if (t > S2_START + 0.15) return;
-  const p = S(t, 0, S2_START);
-  const sc = lerp(1.03, 1.15, p);
-  const px = Math.sin(t * 0.9) * 10 - p * 16;
-  const py = Math.cos(t * 0.7) * 7 - p * 26;
-  tr($('img1'), `scale(${sc}) translate(${px}px, ${py}px)`);
-  // Parpadeo de tubo rojo de emergencia
-  const fl = 0.42 + 0.58 * rnd(Math.floor(t * 16));
-  const blackoutDip = rnd(Math.floor(t * 7.1)) > 0.84 ? 0.14 : 0.52;
-  op($('red1'), fl * blackoutDip);
-  $('img1').style.filter = `brightness(${0.92 + fl * 0.14}) contrast(1.06)`;
-  // Linterna temblorosa
-  op($('beam1'), 0.45 + 0.35 * Math.sin(t * 8.5));
-  tr($('beam1'), `translate(${Math.sin(t * 2.6) * 14}px, ${Math.cos(t * 2.1) * 10}px)`);
-  // Niebla y brasas
-  tr($('f1a'), `translateX(${Math.sin(t * 0.65) * 140}px)`);
-  tr($('f1b'), `translateX(${Math.sin(t * 0.48 + 2) * -150}px)`);
-  moveParticles([1, 2, 3, 4, 5, 6], t, 28);
-  // Tipografía cinética clavada a WordBoundary
-  kinetic('k1a', t, AN.k1_hook || 0.5, (AN.k1_cura || 3.8) - 0.15, { y: 55, s: 1.35, rot: -1.5 });
-  kinetic('k1b', t, AN.k1_piso14 || 5.4, S2_START - 0.05, { y: 50, s: 1.30 });
-}
+<script>
+/* ================= ESCENAS (inyectadas por build.mjs) ================= */
+__SCENE_SCRIPTS__
+</script>
 
-/* ---------- ESCENA 2: LA PUERTA DEL REFUGIO ---------- */
-function s2(t) {
-  $('s2').style.opacity = sceneVis(t, S2_START, S3_START, 0.10);
-  if (t < S2_START - 0.15 || t > S3_START + 0.15) return;
-  const open = S(t, AN.door_open, L.s2_vecino.start);
-  const p = S(t, S2_START, AN.slam);
-  const sc = lerp(1.04, 1.14, p);
-  const tx = lerp(-12, 16, p);
-  const ty = lerp(8, -14, p);
-  tr($('img2'), `scale(${sc}) translate(${tx}px, ${ty}px)`);
-  // Antes de abrir la puerta está más oscuro; al abrir entra luz cálida del departamento
-  const bright = lerp(0.55, 1.04, open) * (1 - 0.65 * S(t, AN.slam, AN.slam + 0.14));
-  $('img2').style.filter = `brightness(${bright}) contrast(1.06)`;
-  op($('warm2'), open * (0.30 + 0.12 * Math.sin(t * 9)) * (1 - S(t, AN.slam, AN.slam + 0.10)));
-  op($('red2'), 0.25 + 0.22 * rnd(Math.floor(t * 11)));
-  // Cierre violento tipo portazo (wipe oscuro desde derecha)
-  const sl = S(t, AN.slam - 0.03, AN.slam + 0.14);
-  op($('slamWipe'), sl * 0.96);
-  tr($('slamWipe'), `scaleX(${sl})`);
-  kinetic('k2a', t, L.s2_vecino.start + 0.5, L.s2_vecino.end + 0.05, { y: 55, s: 1.32, rot: -2.5 });
-}
-
-/* ---------- ESCENA 3: PERSECUCIÓN EN ESCALERAS + DIBUJO ---------- */
-function s3(t) {
-  $('s3').style.opacity = sceneVis(t, S3_START, S4_START, 0.14);
-  if (t < S3_START - 0.18 || t > S4_START + 0.18) return;
-  const drawSwitch = L.s3_marcos.start - 0.65;
-  const blend = S(t, drawSwitch, drawSwitch + 0.75);
-
-  // Parte A: escaleras en persecución (pan ascendente + bob de carrera)
-  const runP = seg(t, S3_START, drawSwitch + 0.4);
-  const bob = Math.sin(t * 14) * 10 * (1 - blend);
-  tr($('img3a'), `scale(${lerp(1.08, 1.19, runP)}) translate(${lerp(14, -18, runP)}px, ${lerp(36, -34, runP) + bob}px)`);
-  op($('img3a'), 1 - blend);
-
-  // Parte B: close-up del dibujo "Papá y Sofi" con respiración emocionada
-  const dp = S(t, drawSwitch, S4_START - 0.2);
-  tr($('img3b'), `scale(${lerp(1.02, 1.14, dp)}) translate(${Math.sin(t * 1.1) * 5}px, ${lerp(14, -16, dp)}px) rotate(${lerp(-1.2, 0.8, dp)}deg)`);
-  op($('img3b'), blend);
-
-  op($('blue3'), lerp(0.32, 0.52, blend) + 0.12 * rnd(Math.floor(t * 8)) * (1 - blend));
-  tr($('f3a'), `translateX(${Math.sin(t * 0.6) * 130}px)`);
-  moveParticles([7, 8, 9], t, 22);
-}
-
-/* ---------- ESCENA 4: HABITACIÓN 14B + GRABADOR ---------- */
-function s4(t) {
-  $('s4').style.opacity = sceneVis(t, S4_START, S5_START, 0.16);
-  if (t < S4_START - 0.18 || t > S5_START + 0.18) return;
-  const p = S(t, S4_START, S5_START);
-  // Push-in lento; al escuchar "Papá…" leve paneo hacia la puerta oscura a la izquierda
-  const qPull = S(t, L.s4_sofia_q.start - 0.05, L.s4_sofia_q.end + 1.1);
-  const sc = lerp(1.03, 1.13, p) + qPull * 0.05;
-  const tx = lerp(-12, 14, p) + qPull * 36;
-  const ty = lerp(10, -14, p);
-  tr($('img4'), `scale(${sc}) translate(${tx}px, ${ty}px)`);
-  $('img4').style.filter = `brightness(${lerp(0.95, 1.04, p) - qPull * 0.12}) contrast(1.06)`;
-  op($('blue4'), 0.35 + 0.25 * S(t, 34, 40));
-  moveParticles([10, 11, 12], t, 16);
-
-  // Tarjeta de grabador interactiva sincronizada con click y voz de Sofía
-  const recIn = S(t, AN.click - 0.85, AN.click + 0.05);
-  const recOut = S(t, L.s4_sofia_rec.end + 0.95, L.s4_sofia_rec.end + 1.85);
-  const recVis = recIn * (1 - recOut);
-  op($('recCard'), recVis);
-  tr($('recCard'), `translateY(${lerp(90, 0, recIn) + lerp(0, 50, recOut)}px) scale(${lerp(0.86, 1, recIn)}) rotate(${lerp(-3, -1, recIn)}deg)`);
-
-  const active = t >= L.s4_sofia_rec.start && t <= L.s4_sofia_rec.end;
-  op($('recDot'), active ? (0.3 + 0.7 * (Math.floor(t * 4) % 2)) : 0.4);
-  const elapsed = active ? Math.max(0, t - L.s4_sofia_rec.start) : (t > L.s4_sofia_rec.end ? L.s4_sofia_rec.dur : 0);
-  const secs = Math.floor(elapsed);
-  const tenths = Math.floor((elapsed - secs) * 10);
-  $('recTime').textContent = `00:0${secs}.${tenths}`;
-
-  const bars = [...$('wave').children];
-  if (active) {
-    bars.forEach((bar, i) => {
-      const centerBoost = 1 - Math.abs(i - 6) / 8.5;
-      const h = 18 + (0.35 + 0.65 * centerBoost) * Math.abs(Math.sin(t * (10 + i * 1.65) + i * 0.9)) * 96;
-      bar.setAttribute('height', h.toFixed(1));
-      bar.setAttribute('y', (61 - h / 2).toFixed(1));
-    });
-  } else {
-    bars.forEach(b => { b.setAttribute('height', '16'); b.setAttribute('y', '53'); });
-  }
-
-  // Susurro "Papá…" detrás de él
-  const q0 = L.s4_sofia_q.start, q1 = L.s4_sofia_q.end;
-  if (t >= q0 && t <= q1 + 0.95) {
-    const qOp = S(t, q0, q0 + 0.14) * (1 - S(t, q1 + 0.35, q1 + 0.95));
-    op($('k4a'), qOp * 0.92);
-    tr($('k4a'), `translateY(${lerp(24, 0, S(t, q0, q0 + 0.3))}px) scale(${lerp(0.95, 1.05, seg(t, q0, q1 + 0.9))})`);
-  } else op($('k4a'), 0);
-}
-
-/* ---------- ESCENA 5: EL REENCUENTRO EN EL PASILLO ---------- */
-function s5(t) {
-  $('s5').style.opacity = sceneVis(t, S5_START, S6_START, 0.14);
-  if (t < S5_START - 0.18 || t > S6_START + 0.18) return;
-  const ts = Math.min(t, AN.piano_cut || 50.68);
-  const j2 = AN.jumpscare2 || 44.60;
-  const afterJS = t >= j2 + 2.35;
-
-  // Antes del jumpscare: dolly-in lento hacia el impermeable amarillo; después: más cerca, frío y congelado
-  const preP = S(ts, S5_START, j2 - 0.1);
-  const postP = afterJS ? S(ts, j2 + 2.35, AN.piano_cut) : 0;
-  const sc = afterJS ? lerp(1.22, 1.28, postP) : lerp(1.03, 1.18, preP);
-  const ty = afterJS ? -18 : lerp(12, -16, preP);
-  tr($('img5'), `scale(${sc}) translate(${Math.sin(ts * 0.8) * 6}px, ${ty}px)`);
-  $('img5').style.filter = afterJS
-    ? 'brightness(0.84) contrast(1.14) saturate(0.82)'
-    : `brightness(${0.92 + 0.10 * rnd(Math.floor(ts * 10))}) contrast(1.08)`;
-
-  // Luz del foco parpadeando sobre Sofi
-  const flicker = rnd(Math.floor(ts * 13)) > 0.80 ? 0.12 : (0.42 + 0.25 * Math.sin(ts * 3.2));
-  op($('bulb5'), afterJS ? 0.22 : flicker);
-  tr($('f5a'), `translateX(${Math.sin(ts * 0.55) * 110}px)`);
-  moveParticles([13, 14, 15], ts, 18);
-}
-
-/* ---------- ESCENA 6: EL ABRAZO FINAL ---------- */
-function s6(t) {
-  $('s6').style.opacity = sceneVis(t, S6_START, BLACKOUT - 0.04, 0.14);
-  if (t < S6_START - 0.18 || t > BLACKOUT) return;
-  const p = seg(t, S6_START, BLACKOUT - 0.05);
-  // Pull-back lento y devastador mientras la oscuridad los envuelve
-  const sc = lerp(1.16, 1.00, smooth(p));
-  const crying = (t >= L.s6_marcos.start && t <= (AN.cry1 || 54.5) + 0.7) || (t >= (AN.cry2 || 58.0) && t <= BLACKOUT);
-  const sobX = crying ? Math.sin(t * 10) * 2.2 : 0;
-  tr($('img6'), `scale(${sc}) translate(${sobX}px, ${lerp(-18, 10, p)}px)`);
-  const fadeDark = S(t, 56.2, BLACKOUT - 0.08);
-  $('img6').style.filter = `brightness(${lerp(1.04, 0.36, fadeDark)}) contrast(1.08)`;
-  op($('warm6'), lerp(0.55, 0.08, fadeDark) * (0.9 + 0.1 * Math.sin(t * 2.4)));
-  op($('dark'), fadeDark * 0.82);
-  moveParticles([16, 17, 18], t, 14);
-}
-
+<script>
 /* ---------- JUMPSCARES CON ABERRACIÓN CROMÁTICA Y STROBE ---------- */
 function flashes(t) {
   const fl = $('flash');
@@ -596,7 +261,7 @@ window.__seek = function (t) {
   const cy = (rnd(f * 7.1) - 0.5) * 2 * a;
   const rot = (rnd(f * 5.3) - 0.5) * 0.14 * a;
   tr($('cam'), `translate(${cx}px, ${cy}px) rotate(${rot}deg) scale(${1 + a * 0.0018})`);
-  s1(t); s2(t); s3(t); s4(t); s5(t); s6(t);
+__SCENE_CALLS__
   faces(t); flashes(t); subs(t);
   $('grain').style.backgroundPosition = `${(f * 37) % 256}px ${(f * 61) % 256}px`;
 

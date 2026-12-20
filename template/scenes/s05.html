@@ -1,0 +1,33 @@
+<!-- ===== ESCENA 5 — EL REENCUENTRO ===== -->
+<div class="scene" id="s5">
+  <img class="art" id="img5" src="../assets/img/s5_reunion.jpg" alt="">
+  <div class="abs" id="bulb5" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 36% 42% at 50% 34%, rgba(190,224,255,0.28), transparent 72%);opacity:0.45"></div>
+  <div class="fog" id="f5a" style="left:-200px;top:980px;width:960px;height:420px;opacity:0.18"></div>
+  <div class="dust" id="d13"></div><div class="dust" id="d14"></div><div class="dust" id="d15"></div>
+</div>
+<script>
+/* ---------- ESCENA 5: EL REENCUENTRO EN EL PASILLO ---------- */
+function s5(t) {
+  $('s5').style.opacity = sceneVis(t, S5_START, S6_START, 0.14);
+  if (t < S5_START - 0.18 || t > S6_START + 0.18) return;
+  const ts = Math.min(t, AN.piano_cut || 50.68);
+  const j2 = AN.jumpscare2 || 44.60;
+  const afterJS = t >= j2 + 2.35;
+
+  // Antes del jumpscare: dolly-in lento hacia el impermeable amarillo; después: más cerca, frío y congelado
+  const preP = S(ts, S5_START, j2 - 0.1);
+  const postP = afterJS ? S(ts, j2 + 2.35, AN.piano_cut) : 0;
+  const sc = afterJS ? lerp(1.22, 1.28, postP) : lerp(1.03, 1.18, preP);
+  const ty = afterJS ? -18 : lerp(12, -16, preP);
+  tr($('img5'), `scale(${sc}) translate(${Math.sin(ts * 0.8) * 6}px, ${ty}px)`);
+  $('img5').style.filter = afterJS
+    ? 'brightness(0.84) contrast(1.14) saturate(0.82)'
+    : `brightness(${0.92 + 0.10 * rnd(Math.floor(ts * 10))}) contrast(1.08)`;
+
+  // Luz del foco parpadeando sobre Sofi
+  const flicker = rnd(Math.floor(ts * 13)) > 0.80 ? 0.12 : (0.42 + 0.25 * Math.sin(ts * 3.2));
+  op($('bulb5'), afterJS ? 0.22 : flicker);
+  tr($('f5a'), `translateX(${Math.sin(ts * 0.55) * 110}px)`);
+  moveParticles([13, 14, 15], ts, 18);
+}
+</script>

@@ -1,0 +1,96 @@
+<!-- ===== ESCENA 4 — LA HABITACIÓN 14B ===== -->
+<div class="scene" id="s4">
+  <img class="art" id="img4" src="../assets/img/s4_room.jpg" alt="">
+  <div class="abs" id="blue4" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 85% 58% at 62% 38%, rgba(88,118,210,0.22), transparent 75%);opacity:0.45"></div>
+  <div class="dust" id="d10"></div><div class="dust" id="d11"></div><div class="dust" id="d12"></div>
+  <!-- Grabador interactivo animado -->
+  <div id="recCard">
+    <div class="rec-screen">
+      <div class="rec-top">
+        <div class="rec-badge"><div class="rec-dot" id="recDot"></div><span>PLAY</span></div>
+        <div class="rec-time" id="recTime">00:00</div>
+      </div>
+      <svg width="472" height="122" viewBox="0 0 472 122">
+        <g id="wave" fill="#46e68a">
+          <rect x="8"   y="50" width="22" height="22" rx="11"/>
+          <rect x="44"  y="50" width="22" height="22" rx="11"/>
+          <rect x="80"  y="50" width="22" height="22" rx="11"/>
+          <rect x="116" y="50" width="22" height="22" rx="11"/>
+          <rect x="152" y="50" width="22" height="22" rx="11"/>
+          <rect x="188" y="50" width="22" height="22" rx="11"/>
+          <rect x="224" y="50" width="22" height="22" rx="11"/>
+          <rect x="260" y="50" width="22" height="22" rx="11"/>
+          <rect x="296" y="50" width="22" height="22" rx="11"/>
+          <rect x="332" y="50" width="22" height="22" rx="11"/>
+          <rect x="368" y="50" width="22" height="22" rx="11"/>
+          <rect x="404" y="50" width="22" height="22" rx="11"/>
+          <rect x="440" y="50" width="22" height="22" rx="11"/>
+        </g>
+      </svg>
+    </div>
+    <div class="rec-meta">
+      <span>NOTA DE VOZ #04</span>
+      <span>HAB. 14B</span>
+    </div>
+    <div class="rec-speaker-grill">
+      <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
+      <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
+      <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
+      <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
+      <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
+      <div class="rec-hole"></div><div class="rec-hole"></div><div class="rec-hole"></div>
+    </div>
+  </div>
+  <div class="k" id="k4a" style="top:260px;font-size:122px;color:#e8dfc2;font-family:'Caveat';font-weight:700;letter-spacing:2px">Papá…</div>
+</div>
+<script>
+/* ---------- ESCENA 4: HABITACIÓN 14B + GRABADOR ---------- */
+function s4(t) {
+  $('s4').style.opacity = sceneVis(t, S4_START, S5_START, 0.16);
+  if (t < S4_START - 0.18 || t > S5_START + 0.18) return;
+  const p = S(t, S4_START, S5_START);
+  // Push-in lento; al escuchar "Papá…" leve paneo hacia la puerta oscura a la izquierda
+  const qPull = S(t, L.s4_sofia_q.start - 0.05, L.s4_sofia_q.end + 1.1);
+  const sc = lerp(1.03, 1.13, p) + qPull * 0.05;
+  const tx = lerp(-12, 14, p) + qPull * 36;
+  const ty = lerp(10, -14, p);
+  tr($('img4'), `scale(${sc}) translate(${tx}px, ${ty}px)`);
+  $('img4').style.filter = `brightness(${lerp(0.95, 1.04, p) - qPull * 0.12}) contrast(1.06)`;
+  op($('blue4'), 0.35 + 0.25 * S(t, 34, 40));
+  moveParticles([10, 11, 12], t, 16);
+
+  // Tarjeta de grabador interactiva sincronizada con click y voz de Sofía
+  const recIn = S(t, AN.click - 0.85, AN.click + 0.05);
+  const recOut = S(t, L.s4_sofia_rec.end + 0.95, L.s4_sofia_rec.end + 1.85);
+  const recVis = recIn * (1 - recOut);
+  op($('recCard'), recVis);
+  tr($('recCard'), `translateY(${lerp(90, 0, recIn) + lerp(0, 50, recOut)}px) scale(${lerp(0.86, 1, recIn)}) rotate(${lerp(-3, -1, recIn)}deg)`);
+
+  const active = t >= L.s4_sofia_rec.start && t <= L.s4_sofia_rec.end;
+  op($('recDot'), active ? (0.3 + 0.7 * (Math.floor(t * 4) % 2)) : 0.4);
+  const elapsed = active ? Math.max(0, t - L.s4_sofia_rec.start) : (t > L.s4_sofia_rec.end ? L.s4_sofia_rec.dur : 0);
+  const secs = Math.floor(elapsed);
+  const tenths = Math.floor((elapsed - secs) * 10);
+  $('recTime').textContent = `00:0${secs}.${tenths}`;
+
+  const bars = [...$('wave').children];
+  if (active) {
+    bars.forEach((bar, i) => {
+      const centerBoost = 1 - Math.abs(i - 6) / 8.5;
+      const h = 18 + (0.35 + 0.65 * centerBoost) * Math.abs(Math.sin(t * (10 + i * 1.65) + i * 0.9)) * 96;
+      bar.setAttribute('height', h.toFixed(1));
+      bar.setAttribute('y', (61 - h / 2).toFixed(1));
+    });
+  } else {
+    bars.forEach(b => { b.setAttribute('height', '16'); b.setAttribute('y', '53'); });
+  }
+
+  // Susurro "Papá…" detrás de él
+  const q0 = L.s4_sofia_q.start, q1 = L.s4_sofia_q.end;
+  if (t >= q0 && t <= q1 + 0.95) {
+    const qOp = S(t, q0, q0 + 0.14) * (1 - S(t, q1 + 0.35, q1 + 0.95));
+    op($('k4a'), qOp * 0.92);
+    tr($('k4a'), `translateY(${lerp(24, 0, S(t, q0, q0 + 0.3))}px) scale(${lerp(0.95, 1.05, seg(t, q0, q1 + 0.9))})`);
+  } else op($('k4a'), 0);
+}
+</script>

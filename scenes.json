@@ -1,0 +1,13 @@
+{
+  "fps": 30,
+  "duration": 60,
+  "comment": "Ventanas de visibilidad por escena (single source con el JS del shell). El render usa particiones: p_i = start_i - fade_i (frame-exacto con round(t*fps)). El build valida que start/end coincidan con los anchors del timeline.",
+  "scenes": [
+    { "id": "s1", "title": "Veinte minutos", "start": 0, "end": 7.55, "fade": 0.12 },
+    { "id": "s2", "title": "El refugio cerrado", "start": 7.55, "end": 15.56, "fade": 0.1 },
+    { "id": "s3", "title": "La subida y el dibujo", "start": 15.56, "end": 27.65, "fade": 0.14 },
+    { "id": "s4", "title": "La habitación 14B", "start": 27.65, "end": 40.3, "fade": 0.16 },
+    { "id": "s5", "title": "El reencuentro", "start": 40.3, "end": 51.0, "fade": 0.14 },
+    { "id": "s6", "title": "El abrazo final", "start": 51.0, "end": 60.0, "fade": 0.14 }
+  ]
+}

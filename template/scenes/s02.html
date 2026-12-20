@@ -1,0 +1,31 @@
+<!-- ===== ESCENA 2 — EL REFUGIO CERRADO ===== -->
+<div class="scene" id="s2">
+  <img class="art" id="img2" src="../assets/img/s2_door.jpg" alt="">
+  <div class="abs" id="warm2" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 46% 52% at 74% 40%, rgba(255,176,72,0.34), transparent 72%);opacity:0.25"></div>
+  <div class="abs" id="red2" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 80% 55% at 24% 42%, rgba(180,18,18,0.24), transparent 70%);opacity:0.3"></div>
+  <div class="abs" id="slamWipe" style="inset:0;background:#020203;opacity:0;transform-origin:100% 50%"></div>
+  <div class="k" id="k2a" style="top:185px;font-size:146px;color:#d61a1a;letter-spacing:4px">¡INFECTADO!</div>
+</div>
+<script>
+/* ---------- ESCENA 2: LA PUERTA DEL REFUGIO ---------- */
+function s2(t) {
+  $('s2').style.opacity = sceneVis(t, S2_START, S3_START, 0.10);
+  if (t < S2_START - 0.15 || t > S3_START + 0.15) return;
+  const open = S(t, AN.door_open, L.s2_vecino.start);
+  const p = S(t, S2_START, AN.slam);
+  const sc = lerp(1.04, 1.14, p);
+  const tx = lerp(-12, 16, p);
+  const ty = lerp(8, -14, p);
+  tr($('img2'), `scale(${sc}) translate(${tx}px, ${ty}px)`);
+  // Antes de abrir la puerta está más oscuro; al abrir entra luz cálida del departamento
+  const bright = lerp(0.55, 1.04, open) * (1 - 0.65 * S(t, AN.slam, AN.slam + 0.14));
+  $('img2').style.filter = `brightness(${bright}) contrast(1.06)`;
+  op($('warm2'), open * (0.30 + 0.12 * Math.sin(t * 9)) * (1 - S(t, AN.slam, AN.slam + 0.10)));
+  op($('red2'), 0.25 + 0.22 * rnd(Math.floor(t * 11)));
+  // Cierre violento tipo portazo (wipe oscuro desde derecha)
+  const sl = S(t, AN.slam - 0.03, AN.slam + 0.14);
+  op($('slamWipe'), sl * 0.96);
+  tr($('slamWipe'), `scaleX(${sl})`);
+  kinetic('k2a', t, L.s2_vecino.start + 0.5, L.s2_vecino.end + 0.05, { y: 55, s: 1.32, rot: -2.5 });
+}
+</script>

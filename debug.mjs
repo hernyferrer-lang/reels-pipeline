@@ -1,15 +1,12 @@
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { mkdirSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { buildIndex } from './build.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const timelineStr = readFileSync(path.join(ROOT, 'timeline.json'), 'utf8');
-const tl = JSON.parse(timelineStr);
-const tpl = readFileSync(path.join(ROOT, 'template', 'reel.html'), 'utf8');
-mkdirSync(path.join(ROOT, '.build'), { recursive: true });
+const { tl } = buildIndex();
 mkdirSync(path.join(ROOT, 'preview'), { recursive: true });
-writeFileSync(path.join(ROOT, '.build', 'index.html'), tpl.replace('__TIMELINE__', timelineStr));
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });

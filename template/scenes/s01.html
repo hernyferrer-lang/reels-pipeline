@@ -1,0 +1,39 @@
+<!-- ===== ESCENA 1 — VEINTE MINUTOS ===== -->
+<div class="scene" id="s1">
+  <img class="art" id="img1" src="../assets/img/s1_corridor.jpg" alt="">
+  <div class="abs" id="red1" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 95% 58% at 54% 24%, rgba(220,24,24,0.46), rgba(140,8,8,0.14) 55%, transparent 78%);opacity:0.45"></div>
+  <div class="abs" id="beam1" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 36% 24% at 62% 46%, rgba(255,244,214,0.22), transparent 72%);opacity:0.65"></div>
+  <div class="fog fog-red" id="f1a" style="left:-260px;top:760px;width:980px;height:460px"></div>
+  <div class="fog" id="f1b" style="left:440px;top:1080px;width:860px;height:420px"></div>
+  <div class="ember" id="d1"></div><div class="ember" id="d2"></div><div class="dust" id="d3"></div>
+  <div class="dust" id="d4"></div><div class="dust" id="d5"></div><div class="ember" id="d6"></div>
+  <div class="k" id="k1a" style="top:195px;font-size:168px;color:#d81b1b;letter-spacing:4px">20 MINUTOS</div>
+  <div class="k" id="k1b" style="top:210px;font-size:150px;color:#f0c44d;letter-spacing:6px">PISO 14</div>
+</div>
+<script>
+/* ---------- ESCENA 1: PASILLO EN CUARENTENA ---------- */
+function s1(t) {
+  $('s1').style.opacity = sceneVis(t, -0.2, S2_START, 0.12);
+  if (t > S2_START + 0.15) return;
+  const p = S(t, 0, S2_START);
+  const sc = lerp(1.03, 1.15, p);
+  const px = Math.sin(t * 0.9) * 10 - p * 16;
+  const py = Math.cos(t * 0.7) * 7 - p * 26;
+  tr($('img1'), `scale(${sc}) translate(${px}px, ${py}px)`);
+  // Parpadeo de tubo rojo de emergencia
+  const fl = 0.42 + 0.58 * rnd(Math.floor(t * 16));
+  const blackoutDip = rnd(Math.floor(t * 7.1)) > 0.84 ? 0.14 : 0.52;
+  op($('red1'), fl * blackoutDip);
+  $('img1').style.filter = `brightness(${0.92 + fl * 0.14}) contrast(1.06)`;
+  // Linterna temblorosa
+  op($('beam1'), 0.45 + 0.35 * Math.sin(t * 8.5));
+  tr($('beam1'), `translate(${Math.sin(t * 2.6) * 14}px, ${Math.cos(t * 2.1) * 10}px)`);
+  // Niebla y brasas
+  tr($('f1a'), `translateX(${Math.sin(t * 0.65) * 140}px)`);
+  tr($('f1b'), `translateX(${Math.sin(t * 0.48 + 2) * -150}px)`);
+  moveParticles([1, 2, 3, 4, 5, 6], t, 28);
+  // Tipografía cinética clavada a WordBoundary
+  kinetic('k1a', t, AN.k1_hook || 0.5, (AN.k1_cura || 3.8) - 0.15, { y: 55, s: 1.35, rot: -1.5 });
+  kinetic('k1b', t, AN.k1_piso14 || 5.4, S2_START - 0.05, { y: 50, s: 1.30 });
+}
+</script>
