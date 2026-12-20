@@ -24,8 +24,10 @@ assets/audio/music/cand/audio_92e66fa36d.mp3
 assets/audio/music/cand/audio_d6f4c4b343.mp3
 assets/audio/music/cand/audio_7b66fc5999.mp3
 
-# intermedio de render (el final es out/reel-001.mp4)
-out/reel-001-silent.mp4
+# videos renderizados — se publican como asset de GitHub Release, no en Git
+out/*.mp4
+out/scenes/*.mp4
+out/clips/*.mp4
 
 # basura de SO / editores
 Thumbs.db

@@ -1,66 +1,68 @@
 {
-  "version": 2,
+  "version": 3,
+  "engine": "edge-tts",
   "duration": 60.0,
   "fps": 30,
   "lines": [
     {
       "id": "s1_narr",
       "speaker": "narrador",
-      "text": "El mundo terminó hace 19 días. Y Marcos solo tenía una razón para seguir vivo… su hija.",
-      "start": 0.3,
-      "end": 7.005,
-      "dur": 6.705,
+      "text": "Le quedan 20 minutos antes de transformarse. Pero Marcos no busca una cura… busca el piso 14.",
+      "start": 0.25,
+      "end": 6.6,
+      "dur": 6.35,
       "cues": [
         "s1_narr_0_c0",
+        "s1_narr_0_c1",
         "s1_narr_1_c0",
-        "s1_narr_1_c1",
-        "s1_narr_1_c2"
+        "s1_narr_1_c1"
       ]
     },
     {
-      "id": "s2_padre",
-      "speaker": "padre",
-      "text": "¡Está mordido! ¡Nos va a matar a todos!",
-      "start": 8.3,
-      "end": 11.095,
-      "dur": 2.795,
+      "id": "s2_vecino",
+      "speaker": "vecino",
+      "text": "¡Mirá tu brazo! ¡Ya estás infectado, salí de acá!",
+      "start": 8.25,
+      "end": 10.87,
+      "dur": 2.62,
       "cues": [
-        "s2_padre_0_c0",
-        "s2_padre_1_c0"
+        "s2_vecino_0_c0",
+        "s2_vecino_1_c0",
+        "s2_vecino_1_c1"
       ]
     },
     {
       "id": "s2_marcos",
       "speaker": "marcos",
-      "text": "¡Tengo una hija en el piso 14! ¡Por favor, necesito encontrarla!",
-      "start": 11.195,
-      "end": 16.32,
-      "dur": 5.125,
+      "text": "¡No quiero entrar! ¡Solo cuidá a Sofi cuando la baje… por favor!",
+      "start": 11.5,
+      "end": 14.76,
+      "dur": 3.26,
       "cues": [
         "s2_marcos_0_c0",
-        "s2_marcos_1_c0"
+        "s2_marcos_1_c0",
+        "s2_marcos_1_c1"
       ]
     },
     {
       "id": "s3_marcos",
       "speaker": "marcos",
-      "text": "Aguantá, mi amor… papá va a buscarte. Te lo prometí.",
-      "start": 22.3,
-      "end": 26.96,
-      "dur": 4.66,
+      "text": "Aguantá un poco más, Sofi… papá nunca rompe una promesa.",
+      "start": 22.15,
+      "end": 26.43,
+      "dur": 4.28,
       "cues": [
         "s3_marcos_0_c0",
-        "s3_marcos_1_c0",
-        "s3_marcos_2_c0"
+        "s3_marcos_1_c0"
       ]
     },
     {
       "id": "s4_sofia_rec",
       "speaker": "sofia",
-      "text": "Papá… tengo miedo. ¿Cuándo vas a venir?",
-      "start": 30.85,
-      "end": 32.79,
-      "dur": 1.94,
+      "text": "Papá… escucho pasos afuera. Tengo mucho miedo… ¿ya venís?",
+      "start": 30.7,
+      "end": 34.87,
+      "dur": 4.17,
       "cues": [
         "s4_sofia_rec_0_c0",
         "s4_sofia_rec_1_c0"
@@ -69,10 +71,10 @@
     {
       "id": "s4_sofia_q",
       "speaker": "sofia",
-      "text": "¿Papá…?",
-      "start": 38.1,
-      "end": 38.49,
-      "dur": 0.39,
+      "text": "Papá…",
+      "start": 38.05,
+      "end": 38.51,
+      "dur": 0.46,
       "cues": [
         "s4_sofia_q_0_c0"
       ]
@@ -80,10 +82,10 @@
     {
       "id": "s5_marcos_q",
       "speaker": "marcos",
-      "text": "¿Sofi…?",
-      "start": 41.55,
-      "end": 42.3,
-      "dur": 0.75,
+      "text": "¿Sofi… sos vos?",
+      "start": 41.4,
+      "end": 42.8,
+      "dur": 1.4,
       "cues": [
         "s5_marcos_q_0_c0"
       ]
@@ -91,10 +93,10 @@
     {
       "id": "s5_criatura",
       "speaker": "criatura",
-      "text": "Papá… encontraste a Sofi.",
-      "start": 47.25,
-      "end": 48.96,
-      "dur": 1.71,
+      "text": "Tardaste mucho, papá… pero ya no duele.",
+      "start": 47.2,
+      "end": 50.43,
+      "dur": 3.23,
       "cues": [
         "s5_criatura_0_c0",
         "s5_criatura_1_c0"
@@ -103,10 +105,10 @@
     {
       "id": "s6_marcos",
       "speaker": "marcos",
-      "text": "Mi niña… ¿qué te hicieron…?",
-      "start": 52.05,
-      "end": 53.82,
-      "dur": 1.77,
+      "text": "Perdoname, mi amor… llegué tarde.",
+      "start": 51.95,
+      "end": 54.36,
+      "dur": 2.41,
       "cues": [
         "s6_marcos_0_c0",
         "s6_marcos_1_c0"
@@ -115,10 +117,10 @@
     {
       "id": "s6_sofia",
       "speaker": "criatura",
-      "text": "Papá… no me sueltes. Tengo miedo de mí.",
+      "text": "No llores, papá… ya no tengo miedo.",
       "start": 54.95,
-      "end": 57.39,
-      "dur": 2.44,
+      "end": 57.93,
+      "dur": 2.98,
       "cues": [
         "s6_sofia_0_c0",
         "s6_sofia_1_c0"
@@ -130,39 +132,54 @@
       "id": "s1_narr_0_c0",
       "line_id": "s1_narr_0",
       "speaker": "narrador",
-      "text": "El mundo terminó hace 19 días.",
-      "start": 0.3,
-      "end": 2.87,
+      "text": "Le quedan 20 minutos antes",
+      "start": 0.25,
+      "end": 1.927,
       "words": [
         {
-          "w": "El",
-          "start": 0.3,
-          "end": 0.476
+          "w": "Le",
+          "start": 0.25,
+          "end": 0.334
         },
         {
-          "w": "mundo",
-          "start": 0.476,
-          "end": 0.864
+          "w": "quedan",
+          "start": 0.348,
+          "end": 0.707
         },
         {
-          "w": "terminó",
-          "start": 0.864,
-          "end": 1.428
+          "w": "20",
+          "start": 0.72,
+          "end": 1.039
         },
         {
-          "w": "hace",
-          "start": 1.428,
-          "end": 1.706
+          "w": "minutos",
+          "start": 1.052,
+          "end": 1.584
         },
         {
-          "w": "19",
-          "start": 1.706,
-          "end": 2.482
+          "w": "antes",
+          "start": 1.598,
+          "end": 1.927
+        }
+      ]
+    },
+    {
+      "id": "s1_narr_0_c1",
+      "line_id": "s1_narr_0",
+      "speaker": "narrador",
+      "text": "de transformarse.",
+      "start": 1.957,
+      "end": 2.94,
+      "words": [
+        {
+          "w": "de",
+          "start": 1.957,
+          "end": 2.05
         },
         {
-          "w": "días.",
-          "start": 2.482,
-          "end": 2.87
+          "w": "transformarse.",
+          "start": 2.063,
+          "end": 2.94
         }
       ]
     },
@@ -170,39 +187,34 @@
       "id": "s1_narr_1_c0",
       "line_id": "s1_narr_1",
       "speaker": "narrador",
-      "text": "Y Marcos solo tenía una razón",
-      "start": 3.15,
-      "end": 5.217,
+      "text": "Pero Marcos no busca una",
+      "start": 3.24,
+      "end": 4.461,
       "words": [
         {
-          "w": "Y",
-          "start": 3.15,
-          "end": 3.256
+          "w": "Pero",
+          "start": 3.24,
+          "end": 3.361
         },
         {
           "w": "Marcos",
-          "start": 3.256,
-          "end": 3.712
+          "start": 3.374,
+          "end": 3.8
         },
         {
-          "w": "solo",
-          "start": 3.712,
-          "end": 4.055
+          "w": "no",
+          "start": 3.813,
+          "end": 3.933
         },
         {
-          "w": "tenía",
-          "start": 4.055,
-          "end": 4.56
+          "w": "busca",
+          "start": 3.946,
+          "end": 4.279
         },
         {
           "w": "una",
-          "start": 4.56,
-          "end": 4.847
-        },
-        {
-          "w": "razón",
-          "start": 4.847,
-          "end": 5.217
+          "start": 4.292,
+          "end": 4.461
         }
       ]
     },
@@ -210,104 +222,109 @@
       "id": "s1_narr_1_c1",
       "line_id": "s1_narr_1",
       "speaker": "narrador",
-      "text": "para seguir vivo…",
-      "start": 5.247,
-      "end": 6.317,
+      "text": "cura… busca el piso 14.",
+      "start": 4.491,
+      "end": 6.6,
       "words": [
         {
-          "w": "para",
-          "start": 5.247,
-          "end": 5.59
+          "w": "cura…",
+          "start": 4.491,
+          "end": 4.837
         },
         {
-          "w": "seguir",
-          "start": 5.59,
-          "end": 5.99
+          "w": "busca",
+          "start": 5.183,
+          "end": 5.489
         },
         {
-          "w": "vivo…",
-          "start": 5.99,
-          "end": 6.317
+          "w": "el",
+          "start": 5.502,
+          "end": 5.608
+        },
+        {
+          "w": "piso",
+          "start": 5.622,
+          "end": 5.967
+        },
+        {
+          "w": "14.",
+          "start": 5.981,
+          "end": 6.6
         }
       ]
     },
     {
-      "id": "s1_narr_1_c2",
-      "line_id": "s1_narr_1",
-      "speaker": "narrador",
-      "text": "su hija.",
-      "start": 6.347,
-      "end": 7.005,
+      "id": "s2_vecino_0_c0",
+      "line_id": "s2_vecino_0",
+      "speaker": "vecino",
+      "text": "¡Mirá tu brazo!",
+      "start": 8.25,
+      "end": 8.97,
       "words": [
         {
-          "w": "su",
-          "start": 6.347,
-          "end": 6.529
+          "w": "¡Mirá",
+          "start": 8.25,
+          "end": 8.442
         },
         {
-          "w": "hija.",
-          "start": 6.529,
-          "end": 7.005
+          "w": "tu",
+          "start": 8.498,
+          "end": 8.553
+        },
+        {
+          "w": "brazo!",
+          "start": 8.575,
+          "end": 8.97
         }
       ]
     },
     {
-      "id": "s2_padre_0_c0",
-      "line_id": "s2_padre_0",
-      "speaker": "padre",
-      "text": "¡Está mordido!",
-      "start": 8.3,
-      "end": 9.72,
+      "id": "s2_vecino_1_c0",
+      "line_id": "s2_vecino_1",
+      "speaker": "vecino",
+      "text": "¡Ya estás infectado,",
+      "start": 9.11,
+      "end": 9.99,
       "words": [
         {
-          "w": "¡Está",
-          "start": 8.3,
-          "end": 8.839
+          "w": "¡Ya",
+          "start": 9.11,
+          "end": 9.207
         },
         {
-          "w": "mordido!",
-          "start": 8.839,
-          "end": 9.72
+          "w": "estás",
+          "start": 9.207,
+          "end": 9.428
+        },
+        {
+          "w": "infectado,",
+          "start": 9.439,
+          "end": 9.99
         }
       ]
     },
     {
-      "id": "s2_padre_1_c0",
-      "line_id": "s2_padre_1",
-      "speaker": "padre",
-      "text": "¡Nos va a matar a todos!",
-      "start": 9.84,
-      "end": 11.095,
+      "id": "s2_vecino_1_c1",
+      "line_id": "s2_vecino_1",
+      "speaker": "vecino",
+      "text": "salí de acá!",
+      "start": 10.211,
+      "end": 10.87,
       "words": [
         {
-          "w": "¡Nos",
-          "start": 9.84,
-          "end": 10.043
+          "w": "salí",
+          "start": 10.211,
+          "end": 10.453
         },
         {
-          "w": "va",
-          "start": 10.043,
-          "end": 10.198
+          "w": "de",
+          "start": 10.486,
+          "end": 10.541
         },
         {
-          "w": "a",
-          "start": 10.198,
-          "end": 10.305
-        },
-        {
-          "w": "matar",
-          "start": 10.305,
-          "end": 10.647
-        },
-        {
-          "w": "a",
-          "start": 10.647,
-          "end": 10.754
-        },
-        {
-          "w": "todos!",
-          "start": 10.754,
-          "end": 11.095
+          "w": "acá!",
+          "start": 10.541,
+          "end": 10.87
         }
       ]
     },
@@ -315,44 +332,24 @@
       "id": "s2_marcos_0_c0",
       "line_id": "s2_marcos_0",
       "speaker": "marcos",
-      "text": "¡Tengo una hija en el piso 14!",
-      "start": 11.195,
-      "end": 13.545,
+      "text": "¡No quiero entrar!",
+      "start": 11.5,
+      "end": 12.2,
       "words": [
         {
-          "w": "¡Tengo",
-          "start": 11.195,
-          "end": 11.614
+          "w": "¡No",
+          "start": 11.5,
+          "end": 11.59
         },
         {
-          "w": "una",
-          "start": 11.614,
-          "end": 11.915
+          "w": "quiero",
+          "start": 11.66,
+          "end": 11.833
         },
         {
-          "w": "hija",
-          "start": 11.915,
-          "end": 12.216
-        },
-        {
-          "w": "en",
-          "start": 12.216,
-          "end": 12.406
-        },
-        {
-          "w": "el",
-          "start": 12.406,
-          "end": 12.596
-        },
-        {
-          "w": "piso",
-          "start": 12.596,
-          "end": 12.956
-        },
-        {
-          "w": "14!",
-          "start": 12.956,
-          "end": 13.545
+          "w": "entrar!",
+          "start": 11.834,
+          "end": 12.2
         }
       ]
     },
@@ -360,29 +357,64 @@
       "id": "s2_marcos_1_c0",
       "line_id": "s2_marcos_1",
       "speaker": "marcos",
-      "text": "¡Por favor, necesito encontrarla!",
-      "start": 13.685,
-      "end": 16.32,
+      "text": "¡Solo cuidá a Sofi cuando",
+      "start": 12.34,
+      "end": 13.524,
       "words": [
         {
-          "w": "¡Por",
-          "start": 13.685,
-          "end": 13.957
+          "w": "¡Solo",
+          "start": 12.34,
+          "end": 12.552
         },
         {
-          "w": "favor,",
-          "start": 13.957,
-          "end": 14.518
+          "w": "cuidá",
+          "start": 12.622,
+          "end": 12.865
         },
         {
-          "w": "necesito",
-          "start": 14.518,
-          "end": 15.303
+          "w": "a",
+          "start": 12.865,
+          "end": 12.923
         },
         {
-          "w": "encontrarla!",
-          "start": 15.303,
-          "end": 16.32
+          "w": "Sofi",
+          "start": 12.946,
+          "end": 13.258
+        },
+        {
+          "w": "cuando",
+          "start": 13.316,
+          "end": 13.524
+        }
+      ]
+    },
+    {
+      "id": "s2_marcos_1_c1",
+      "line_id": "s2_marcos_1",
+      "speaker": "marcos",
+      "text": "la baje… por favor!",
+      "start": 13.559,
+      "end": 14.76,
+      "words": [
+        {
+          "w": "la",
+          "start": 13.559,
+          "end": 13.629
+        },
+        {
+          "w": "baje…",
+          "start": 13.663,
+          "end": 13.976
+        },
+        {
+          "w": "por",
+          "start": 14.219,
+          "end": 14.311
+        },
+        {
+          "w": "favor!",
+          "start": 14.335,
+          "end": 14.76
         }
       ]
     },
@@ -390,24 +422,34 @@
       "id": "s3_marcos_0_c0",
       "line_id": "s3_marcos_0",
       "speaker": "marcos",
-      "text": "Aguantá, mi amor…",
-      "start": 22.3,
-      "end": 24.1,
+      "text": "Aguantá un poco más, Sofi…",
+      "start": 22.15,
+      "end": 24.33,
       "words": [
         {
-          "w": "Aguantá,",
-          "start": 22.3,
-          "end": 23.194
+          "w": "Aguantá",
+          "start": 22.15,
+          "end": 22.553
         },
         {
-          "w": "mi",
-          "start": 23.194,
-          "end": 23.459
+          "w": "un",
+          "start": 22.567,
+          "end": 22.732
         },
         {
-          "w": "amor…",
-          "start": 23.459,
-          "end": 24.1
+          "w": "poco",
+          "start": 22.746,
+          "end": 22.979
+        },
+        {
+          "w": "más,",
+          "start": 23.02,
+          "end": 23.405
+        },
+        {
+          "w": "Sofi…",
+          "start": 23.707,
+          "end": 24.33
         }
       ]
     },
@@ -415,54 +457,34 @@
       "id": "s3_marcos_1_c0",
       "line_id": "s3_marcos_1",
       "speaker": "marcos",
-      "text": "papá va a buscarte.",
-      "start": 24.36,
-      "end": 25.55,
+      "text": "papá nunca rompe una promesa.",
+      "start": 24.61,
+      "end": 26.43,
       "words": [
         {
           "w": "papá",
-          "start": 24.36,
-          "end": 24.682
+          "start": 24.61,
+          "end": 24.836
         },
         {
-          "w": "va",
-          "start": 24.682,
-          "end": 24.853
+          "w": "nunca",
+          "start": 24.877,
+          "end": 25.166
         },
         {
-          "w": "a",
-          "start": 24.853,
-          "end": 24.97
+          "w": "rompe",
+          "start": 25.207,
+          "end": 25.591
         },
         {
-          "w": "buscarte.",
-          "start": 24.97,
-          "end": 25.55
-        }
-      ]
-    },
-    {
-      "id": "s3_marcos_2_c0",
-      "line_id": "s3_marcos_2",
-      "speaker": "marcos",
-      "text": "Te lo prometí.",
-      "start": 25.79,
-      "end": 26.96,
-      "words": [
-        {
-          "w": "Te",
-          "start": 25.79,
-          "end": 26.015
+          "w": "una",
+          "start": 25.633,
+          "end": 25.784
         },
         {
-          "w": "lo",
-          "start": 26.015,
-          "end": 26.24
-        },
-        {
-          "w": "prometí.",
-          "start": 26.24,
-          "end": 26.96
+          "w": "promesa.",
+          "start": 25.852,
+          "end": 26.43
         }
       ]
     },
@@ -470,24 +492,29 @@
       "id": "s4_sofia_rec_0_c0",
       "line_id": "s4_sofia_rec_0",
       "speaker": "sofia",
-      "text": "Papá… tengo miedo.",
-      "start": 30.85,
-      "end": 31.7,
+      "text": "Papá… escucho pasos afuera.",
+      "start": 30.7,
+      "end": 32.76,
       "words": [
         {
           "w": "Papá…",
-          "start": 30.85,
-          "end": 31.109
+          "start": 30.7,
+          "end": 31.044
         },
         {
-          "w": "tengo",
-          "start": 31.109,
-          "end": 31.361
+          "w": "escucho",
+          "start": 31.323,
+          "end": 31.762
         },
         {
-          "w": "miedo.",
-          "start": 31.361,
-          "end": 31.7
+          "w": "pasos",
+          "start": 31.842,
+          "end": 32.174
+        },
+        {
+          "w": "afuera.",
+          "start": 32.174,
+          "end": 32.76
         }
       ]
     },
@@ -495,29 +522,34 @@
       "id": "s4_sofia_rec_1_c0",
       "line_id": "s4_sofia_rec_1",
       "speaker": "sofia",
-      "text": "¿Cuándo vas a venir?",
-      "start": 32.0,
-      "end": 32.79,
+      "text": "Tengo mucho miedo… ¿ya venís?",
+      "start": 33.01,
+      "end": 34.87,
       "words": [
         {
-          "w": "¿Cuándo",
-          "start": 32.0,
-          "end": 32.296
+          "w": "Tengo",
+          "start": 33.01,
+          "end": 33.194
         },
         {
-          "w": "vas",
-          "start": 32.296,
-          "end": 32.45
+          "w": "mucho",
+          "start": 33.221,
+          "end": 33.527
         },
         {
-          "w": "a",
-          "start": 32.45,
-          "end": 32.531
+          "w": "miedo…",
+          "start": 33.566,
+          "end": 33.992
         },
         {
-          "w": "venir?",
-          "start": 32.531,
-          "end": 32.79
+          "w": "¿ya",
+          "start": 34.205,
+          "end": 34.404
+        },
+        {
+          "w": "venís?",
+          "start": 34.444,
+          "end": 34.87
         }
       ]
     },
@@ -525,14 +557,14 @@
       "id": "s4_sofia_q_0_c0",
       "line_id": "s4_sofia_q_0",
       "speaker": "sofia",
-      "text": "¿Papá…?",
-      "start": 38.1,
-      "end": 38.49,
+      "text": "Papá…",
+      "start": 38.05,
+      "end": 38.51,
       "words": [
         {
-          "w": "¿Papá…?",
-          "start": 38.1,
-          "end": 38.49
+          "w": "Papá…",
+          "start": 38.05,
+          "end": 38.51
         }
       ]
     },
@@ -540,14 +572,24 @@
       "id": "s5_marcos_q_0_c0",
       "line_id": "s5_marcos_q_0",
       "speaker": "marcos",
-      "text": "¿Sofi…?",
-      "start": 41.55,
-      "end": 42.3,
+      "text": "¿Sofi… sos vos?",
+      "start": 41.4,
+      "end": 42.8,
       "words": [
         {
-          "w": "¿Sofi…?",
-          "start": 41.55,
-          "end": 42.3
+          "w": "¿Sofi…",
+          "start": 41.4,
+          "end": 41.828
+        },
+        {
+          "w": "sos",
+          "start": 42.064,
+          "end": 42.328
+        },
+        {
+          "w": "vos?",
+          "start": 42.397,
+          "end": 42.8
         }
       ]
     },
@@ -555,14 +597,24 @@
       "id": "s5_criatura_0_c0",
       "line_id": "s5_criatura_0",
       "speaker": "criatura",
-      "text": "Papá…",
-      "start": 47.25,
-      "end": 47.61,
+      "text": "Tardaste mucho, papá…",
+      "start": 47.2,
+      "end": 49.02,
       "words": [
         {
-          "w": "Papá…",
-          "start": 47.25,
-          "end": 47.61
+          "w": "Tardaste",
+          "start": 47.2,
+          "end": 47.723
+        },
+        {
+          "w": "mucho,",
+          "start": 47.765,
+          "end": 48.262
+        },
+        {
+          "w": "papá…",
+          "start": 48.504,
+          "end": 49.02
         }
       ]
     },
@@ -570,24 +622,29 @@
       "id": "s5_criatura_1_c0",
       "line_id": "s5_criatura_1",
       "speaker": "criatura",
-      "text": "encontraste a Sofi.",
-      "start": 47.89,
-      "end": 48.96,
+      "text": "pero ya no duele.",
+      "start": 49.3,
+      "end": 50.43,
       "words": [
         {
-          "w": "encontraste",
-          "start": 47.89,
-          "end": 48.581
+          "w": "pero",
+          "start": 49.3,
+          "end": 49.462
         },
         {
-          "w": "a",
-          "start": 48.581,
-          "end": 48.683
+          "w": "ya",
+          "start": 49.49,
+          "end": 49.661
         },
         {
-          "w": "Sofi.",
-          "start": 48.683,
-          "end": 48.96
+          "w": "no",
+          "start": 49.717,
+          "end": 49.803
+        },
+        {
+          "w": "duele.",
+          "start": 49.859,
+          "end": 50.43
         }
       ]
     },
@@ -595,19 +652,24 @@
       "id": "s6_marcos_0_c0",
       "line_id": "s6_marcos_0",
       "speaker": "marcos",
-      "text": "Mi niña…",
-      "start": 52.05,
-      "end": 52.73,
+      "text": "Perdoname, mi amor…",
+      "start": 51.95,
+      "end": 53.39,
       "words": [
         {
-          "w": "Mi",
-          "start": 52.05,
-          "end": 52.285
+          "w": "Perdoname,",
+          "start": 51.95,
+          "end": 52.519
         },
         {
-          "w": "niña…",
-          "start": 52.285,
-          "end": 52.73
+          "w": "mi",
+          "start": 52.789,
+          "end": 52.917
+        },
+        {
+          "w": "amor…",
+          "start": 52.946,
+          "end": 53.39
         }
       ]
     },
@@ -615,24 +677,19 @@
       "id": "s6_marcos_1_c0",
       "line_id": "s6_marcos_1",
       "speaker": "marcos",
-      "text": "¿qué te hicieron…?",
-      "start": 52.95,
-      "end": 53.82,
+      "text": "llegué tarde.",
+      "start": 53.63,
+      "end": 54.36,
       "words": [
         {
-          "w": "¿qué",
-          "start": 52.95,
-          "end": 53.121
+          "w": "llegué",
+          "start": 53.63,
+          "end": 53.828
         },
         {
-          "w": "te",
-          "start": 53.121,
-          "end": 53.292
-        },
-        {
-          "w": "hicieron…?",
-          "start": 53.292,
-          "end": 53.82
+          "w": "tarde.",
+          "start": 53.899,
+          "end": 54.36
         }
       ]
     },
@@ -640,29 +697,24 @@
       "id": "s6_sofia_0_c0",
       "line_id": "s6_sofia_0",
       "speaker": "criatura",
-      "text": "Papá… no me sueltes.",
+      "text": "No llores, papá…",
       "start": 54.95,
-      "end": 56.2,
+      "end": 56.52,
       "words": [
         {
-          "w": "Papá…",
+          "w": "No",
           "start": 54.95,
-          "end": 55.379
+          "end": 55.13
         },
         {
-          "w": "no",
-          "start": 55.379,
-          "end": 55.538
+          "w": "llores,",
+          "start": 55.172,
+          "end": 55.769
         },
         {
-          "w": "me",
-          "start": 55.538,
-          "end": 55.698
-        },
-        {
-          "w": "sueltes.",
-          "start": 55.698,
-          "end": 56.2
+          "w": "papá…",
+          "start": 56.019,
+          "end": 56.52
         }
       ]
     },
@@ -670,51 +722,50 @@
       "id": "s6_sofia_1_c0",
       "line_id": "s6_sofia_1",
       "speaker": "criatura",
-      "text": "Tengo miedo de mí.",
-      "start": 56.48,
-      "end": 57.39,
+      "text": "ya no tengo miedo.",
+      "start": 56.76,
+      "end": 57.93,
       "words": [
         {
-          "w": "Tengo",
-          "start": 56.48,
-          "end": 56.793
+          "w": "ya",
+          "start": 56.76,
+          "end": 56.89
         },
         {
-          "w": "miedo",
-          "start": 56.793,
-          "end": 57.106
+          "w": "no",
+          "start": 56.945,
+          "end": 57.029
         },
         {
-          "w": "de",
-          "start": 57.106,
-          "end": 57.248
+          "w": "tengo",
+          "start": 57.112,
+          "end": 57.348
         },
         {
-          "w": "mí.",
-          "start": 57.248,
-          "end": 57.39
+          "w": "miedo.",
+          "start": 57.39,
+          "end": 57.93
         }
       ]
     }
   ],
   "anchors": {
-    "k1_termino": 0.476,
-    "k1_19dias": 1.706,
-    "k1_razon": 4.847,
-    "k1_hija": 6.529,
-    "k2_piso14": 12.596,
-    "knocks": 7.8,
-    "door_open": 8.06,
-    "slam": 16.38,
-    "jumpscare1": 16.62,
-    "breath_chase": 17.44,
-    "piano_in": 21.95,
-    "click": 30.51,
+    "k1_hook": 0.72,
+    "k1_cura": 4.491,
+    "k1_piso14": 5.622,
+    "k2_sofi": 12.946,
+    "knocks": 7.72,
+    "door_open": 8.03,
+    "slam": 14.84,
+    "jumpscare1": 15.08,
+    "breath_chase": 15.88,
+    "piano_in": 21.8,
+    "click": 30.36,
     "jumpscare2": 44.6,
-    "piano_cut": 49.24,
-    "drone_start": 49.24,
-    "cry1": 53.92,
-    "cry2": 57.55,
+    "piano_cut": 50.68,
+    "drone_start": 50.68,
+    "cry1": 54.48,
+    "cry2": 58.07,
     "blackout": 59.0
   }
 }

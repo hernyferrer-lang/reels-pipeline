@@ -1,73 +1,71 @@
-# «PAPÁ, YA NO TENGO MIEDO» — Cortometraje animado de terror — 60 segundos
+# «PAPÁ, YA NO TENGO MIEDO» — Cortometraje animado de terror — 60 segundos (v2)
 
-**Formato**: Vertical 9:16, 1080x1920, Instagram Reels / TikTok / YouTube Shorts.
-**Estilo (Plan A)**: Motion graphics de terror — tipografía cinética, siluetas, niebla, grano, flicker, flashes, screen shake. Sin hiperrealismo 3D (descartado por decisión del usuario).
-**Audio**: Piper TTS (narrador grave es-MX, Marcos es-MX, Sofía es-AR pitch-up, criatura pitch-down + distorsión), música CC0, SFX sintetizados.
+**Formato**: Vertical 9:16, 1080×1920 @ 30 fps, Instagram Reels / TikTok / YouTube Shorts.
+**Estilo visual**: Ilustración cinematográfica noir / graphic-novel de terror (arte 9:16 coherente entre escenas) animada en 2.5D con cámara parallax, niebla volumétrica, luces de emergencia parpadeantes, partículas de ceniza, aberración cromática, flashes estroboscópicos y grano de película.
+**Audio**: Voces neuronales (`edge-tts` con timestamps `WordBoundary` exactos + fallback local Piper), SFX cinematográficos sintetizados, música Pixabay con sidechain ducking y normalización -14 LUFS.
 
 ---
 
-## ESCENA 1 — EL INFIERNO (00:00–00:08)
+## ESCENA 1 — VEINTE MINUTOS (00:00–00:08)
+Pasillo destruido de un edificio en cuarentena bajo luz roja de emergencia. Marcos avanza con su linterna temblorosa y una mordida vendada sangrando en el antebrazo. Una silueta acecha al fondo.
 
-Interior de un edificio residencial durante apocalipsis zombie: cadáveres (siluetas), sangre en las paredes, puertas destruidas, luces rojas parpadeantes. La cámara avanza lentamente por un pasillo oscuro. Gritos, golpes y gruñidos. Una criatura aparece fugazmente al fondo.
+**NARRADOR** (masculino grave, cinematográfico):
+«Le quedan veinte minutos antes de transformarse. Pero Marcos no busca una cura… busca el piso catorce.»
 
-**NARRADOR** (voz masculina grave y cinematográfica):
-«El mundo terminó hace 19 días. Y Marcos solo tenía una razón para seguir vivo… su hija».
+## ESCENA 2 — EL REFUGIO CERRADO (00:08–00:17)
+Marcos golpea desesperado la puerta metálica de un departamento refugiado. Un vecino abre la rendija con cadena, ilumina la herida sangrante de Marcos y retrocede aterrado.
 
-## ESCENA 2 — LA TRAICIÓN (00:08–00:17)
+**VECINO** (masculino tenso, en pánico):
+«¡Mirá tu brazo! ¡Ya estás infectado, salí de acá!»
 
-Marcos golpea desesperadamente una puerta. Una familia abre y lo deja entrar. El padre ve la herida y grita:
+**MARCOS** (suplicando, desesperado):
+«¡No quiero entrar! ¡Solo cuidá a Sofi cuando la baje… por favor!»
 
-**PADRE**: «¡Está mordido! ¡Nos va a matar a todos!».
-**MARCOS**: «¡Tengo una hija en el piso 14! ¡Por favor, necesito encontrarla!».
-
-El hombre lo empuja fuera y cierra la puerta. Marcos solo en el pasillo.
-**JUMPSCARE**: criatura grotesca aparece detrás de él con movimiento violentísimo — primerísimo plano del rostro monstruoso + golpe sonoro brutal. Marcos corre desesperadamente.
+Portazo brutal. Oscuridad en el pasillo.
+**JUMPSCARE #1**: criatura infectada irrumpe en primerísimo plano con flash blanco/rojo y golpe sonoro demoledor.
 
 ## ESCENA 3 — LA PROMESA (00:17–00:27)
+Marcos corre por las escaleras de emergencia bajo luz azulada fría perseguido por infectados. Traba una puerta cortafuegos y cae exhausto junto a un dibujo infantil arrugado con crayón amarillo y manchado de sangre: *«Papá y Sofi — Piso 14»*.
 
-Marcos sube las escaleras de emergencia, varios infectados lo persiguen (cámara desde atrás). Se esconde en un descanso. Encuentra un dibujo infantil arrugado en el suelo: una niña y su padre tomados de la mano, firmado «Papá y Sofi». Lo observa con lágrimas.
+**MARCOS** (susurro quebrado):
+«Aguantá un poco más, Sofi… papá nunca rompe una promesa.»
+*(Entra el piano melancólico.)*
 
-**MARCOS** (susurrando): «Aguantá, mi amor… papá va a buscarte. Te lo prometí».
-La música cambia de terrorífica a melancólica.
+## ESCENA 4 — LA HABITACIÓN 14B (00:27–00:40)
+Habitación infantil en penumbra azul: juguetes dispersos, dibujos en la pared, muñeca caída y un grabador de voz con luz roja encendida. Marcos presiona Play.
 
-## ESCENA 4 — LA HABITACIÓN (00:27–00:40)
+**SOFÍA (grabador, infantil y asustada)**:
+«Papá… escucho pasos afuera. Tengo mucho miedo… ¿ya venís?»
 
-Piso 14. Puerta entreabierta. Habitación infantil abandonada: juguetes tirados, dibujos en las paredes, muñeca sobre la cama, pequeñas manchas de sangre. Marcos encuentra un grabador de voz y lo reproduce.
+Silencio helado. De pronto, desde el pasillo oscuro detrás de Marcos, una vocecita demasiado serena:
 
-**VOZ DE SOFÍA** (infantil y triste): «Papá… tengo miedo. ¿Cuándo vas a venir?».
-Marcos llora y aprieta el grabador contra su pecho.
-De repente, detrás de él, una pequeña voz:
-
-**SOFÍA**: «¿Papá…?».
-Marcos queda inmóvil.
+**SOFÍA (detrás de él)**:
+«Papá…»
 
 ## ESCENA 5 — EL REENCUENTRO (00:40–00:51)
+Marcos gira lentamente. Al fondo del pasillo, una pequeña figura con impermeable amarillo de espaldas bajo una luz parpadeante.
 
-Marcos gira lentamente. Al fondo del pasillo, una pequeña figura con vestido amarillo.
-**MARCOS** (emocionado): «¿Sofi…?».
-La niña levanta la cabeza. Un segundo parece normal.
-**JUMPSCARE EXTREMO**: la mandíbula se abre de manera antinatural, ojos completamente negros, el cuerpo se retuerce, chillido monstruoso, primer plano aterrador. Marcos retrocede aterrorizado.
-La criatura habla con voz infantil:
+**MARCOS** (tembloroso, incrédulo):
+«¿Sofi… sos vos?»
 
-**CRIATURA/SOFÍA**: «Papá… encontraste a Sofi».
-La música se detiene completamente.
+La niña gira lentamente la cabeza…
+**JUMPSCARE #2 EXTREMO**: rostro pálido y deformado, ojos negros abisales, mandíbula desencajada con chillido monstruoso y glitch cromático.
+La música se corta en seco. Solo queda un dron grave y helado.
 
-## ESCENA 6 — EL FINAL (00:51–01:00)
+**CRIATURA / SOFÍA** (voz infantil con eco demoníaco):
+«Tardaste mucho, papá… pero ya no duele.»
 
-Marcos deja caer su arma. Mira a la criatura y llora desconsoladamente.
-**MARCOS** (voz quebrada): «Mi niña… ¿qué te hicieron…?».
-La criatura se acerca y extiende sus brazos deformes. Marcos no huye. Se arrodilla y la abraza. Ella acaricia su cara con manos deformes.
+## ESCENA 6 — EL ABRAZO FINAL (00:51–01:00)
+Marcos deja caer su revólver al suelo. Mira su herida y luego a su hija. No huye: se arrodilla en la penumbra cálida y la abraza con fuerza mientras ella rodea su cuello con manos pálidas y deformes.
 
-**SOFÍA**: «Papá… no me sueltes. Tengo miedo de mí».
-Marcos la abraza con fuerza, llorando. La cámara se aleja lentamente. Corte a negro.
+**MARCOS** (roto en llanto):
+«Perdoname, mi amor… llegué tarde.»
 
-**TEXTO FINAL EN PANTALLA**: «Llegó hasta ella. Pero ya era demasiado tarde».
-Un segundo de silencio absoluto al finalizar.
+**CRIATURA / SOFÍA** (suave y escalofriante):
+«No llores, papá… ya no tengo miedo.»
 
----
+La cámara se aleja mientras la oscuridad los cubre. Corte seco a negro a `59.000s`.
 
-## REQUISITOS FIJOS
-1. Duración total EXACTA 60.000s. 2. Vertical 9:16 1080x1920. 3. Video completamente animado.
-4. Subtítulos en español bien escritos y sincronizados. 5. Mismos diseños de Marcos/Sofía en todas las escenas.
-6. Al menos dos jumpscares. 7. Final devastador, sin suavizar. 8. Sin humor. 9. Sin acelerar diálogos.
-10. Silencio absoluto de 1s al final.
+**TEXTO FINAL (59.0–60.0s, silencio digital absoluto)**:
+«Ninguno de los dos sobrevivió.
+Pero no murió sola.»

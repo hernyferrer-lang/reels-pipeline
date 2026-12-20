@@ -25,19 +25,17 @@ Resultado: `out/reel-001.mp4` (H.264 + AAC, 60.000 s exactos).
 
 - Node 24 + `npm i playwright` (Chromium: `npx playwright install chromium`)
 - ffmpeg en PATH
-- Python 3.14 + `pip install piper-tts numpy scipy`
+- Python 3.14 + `pip install edge-tts numpy`
 
-## Voz (Piper TTS)
+## Voces neuronales (`edge-tts`)
 
-Los modelos `.onnx` **no van al repo** (el de 109 MB supera el límite de
-GitHub). Descargarlos una vez en `assets/voice/`:
+`tts.py` usa voces neuronales en español de `edge-tts` ($0, sin API key) con
+timestamps reales `WordBoundary` para sincronizar el karaoke palabra por palabra:
 
-```bash
-# desde https://huggingface.co/rhasspy/piper-voices
-# (mismos nombres que ya espera tts.py)
-#   es_MX-ald-medium.onnx   (+ .onnx.json)  — Narrador, Padre y Marcos
-#   es_AR-daniela-high.onnx (+ .onnx.json)  — Sofía y Criatura
-```
+- **Narrador**: `es-MX-JorgeNeural` (grave cinematográfico)
+- **Vecino**: `es-UY-MateoNeural` (tenso rioplatense)
+- **Marcos**: `es-AR-TomasNeural` (español argentino natural)
+- **Sofía / Criatura**: `es-AR-ElenaNeural` (infantil + doble capa demoníaca)
 
 ## Uso
 

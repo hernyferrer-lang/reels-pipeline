@@ -31,11 +31,10 @@ async function probe(t, extra) {
       activeWord: [...g('sub0').querySelectorAll('.w.active')].map((el) => el.textContent).join(' '),
     };
     if (extra) {
-      out.doorInterior = opOf('doorInterior');
-      out.doorLeaf = g('doorLeaf').style.transform || '(none)';
+      out.warm2 = opOf('warm2');
+      out.slamWipe = opOf('slamWipe');
       out.k2a = opOf('k2a');
-      out.k2b = opOf('k2b');
-      out.m2arm = g('m2arm').style.transform || '(none)';
+      out.recCard = opOf('recCard');
     }
     return out;
   }, { tt: t, extra });

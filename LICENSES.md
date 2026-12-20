@@ -29,16 +29,18 @@ exportarlo a servicios musicales (Spotify, Apple Music…).
 > ⚠️ Los 7 archivos de candidatos no usados están en `assets/audio/music/cand/`
 > y **no** forman parte del render final; pueden eliminarse.
 
-## Voz (Piper TTS — MIT)
+## Voz (Microsoft Edge Neural TTS — `edge-tts`)
 
-| Voz | Modelo | Uso |
+| Personaje | Voz neural | Uso |
 |---|---|---|
-| `es_MX-ald-medium` | Narrador / Padre / Marcos | Narración grave, padre alterado y diálogo de Marcos |
-| `es_AR-daniela-high` | Sofía / Criatura | Sofía (pitch infantil) y Criatura (doble capa infantil + sub-armónico) |
+| Narrador | `es-MX-JorgeNeural` | Narración cinematográfica |
+| Vecino | `es-UY-MateoNeural` | Diálogo tenso rioplatense |
+| Marcos | `es-AR-TomasNeural` | Protagonista (español argentino) |
+| Sofía / Criatura | `es-AR-ElenaNeural` | Voz infantil + doble capa demoníaca |
 
-Modelos descargados de la distribución oficial de Piper TTS (huggingface
-rhasspy/piper-voices). Licencia de los modelos: ver la tarjeta de cada modelo
-en el repositorio (uso abierto). Software Piper 1.9.2: MIT.
+## Ilustraciones
+
+9 ilustraciones verticales 9:16 (1080×1920) en estilo novela gráfica dark noir (`assets/img/*.jpg`), generadas a medida para este cortometraje y animadas en 2.5D con HTML/CSS/SVG.
 
 ## SFX
 
