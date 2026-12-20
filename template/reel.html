@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family:'Anton'; src:url('../assets/fonts/Anton-Regular.ttf') format('truetype'); }
+@font-face { font-family:'Oswald'; src:url('../assets/fonts/Oswald.ttf') format('truetype'); font-weight:200 700; }
+@font-face { font-family:'Caveat'; src:url('../assets/fonts/Caveat.ttf') format('truetype'); font-weight:400 700; }
+@font-face { font-family:'SpecialElite'; src:url('../assets/fonts/SpecialElite-Regular.ttf') format('truetype'); }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#stage { position:absolute; inset:0; background:#000; overflow:hidden; }
+#cam { position:absolute; inset:-60px; will-change:transform; }
+.scene { position:absolute; left:60px; top:60px; width:1080px; height:1920px; overflow:hidden; opacity:0; }
+.abs { position:absolute; }
+/* ---------- capas globales ---------- */
+#face1,#face2 { position:absolute; inset:0; opacity:0; z-index:40; }
+#flash { position:absolute; inset:0; opacity:0; z-index:50; background:#fff; }
+#dark { position:absolute; inset:0; opacity:0; z-index:51; background:#000; }
+#grain { position:absolute; inset:0; z-index:60; opacity:.08; mix-blend-mode:overlay; background-repeat:repeat; }
+#vig { position:absolute; inset:0; z-index:59; background:radial-gradient(ellipse 75% 62% at 50% 46%, rgba(0,0,0,0) 42%, rgba(0,0,0,.55) 78%, rgba(0,0,0,.92) 100%); }
+#subs { position:absolute; left:60px; top:1465px; width:1080px; z-index:70; text-align:center; }
+#subs .line { font-family:'Oswald'; font-weight:500; font-size:56px; line-height:1.28; color:#fff; text-shadow:0 3px 0 #000, 0 0 22px #000, 0 0 6px #000; letter-spacing:1px; opacity:0; padding:0 70px; }
+#subs .line.cri { color:#ffe9a8; }
+#finaltext { position:absolute; left:90px; top:840px; width:900px; z-index:80; text-align:center; font-family:'SpecialElite'; font-size:62px; color:#cfc9c2; opacity:0; letter-spacing:2px; line-height:1.5; }
+/* ---------- tipografía cinética ---------- */
+.k { position:absolute; left:0; width:1080px; text-align:center; font-family:'Anton'; color:#f2efe9; opacity:0; z-index:30; }
+/* ---------- utilidades visuales ---------- */
+.sil { fill:#0a0a0c; }
+.fog { position:absolute; border-radius:50%; filter:blur(90px); opacity:.16; background:#7d8a94; }
+.dust { position:absolute; width:5px; height:5px; border-radius:50%; background:#c9c4b8; opacity:.3; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam">
+
+  <!-- ================= ESCENA 1 — PASILLO ================= -->
+  <div class="scene" id="s1">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+      <defs>
+        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#101014"/><stop offset="1" stop-color="#050506"/>
+        </linearGradient>
+        <radialGradient id="backG" cx=".5" cy=".5" r=".7">
+          <stop offset="0" stop-color="#1a1418"/><stop offset="1" stop-color="#020203"/>
+        </radialGradient>
+      </defs>
+      <rect width="1080" height="1920" fill="#020203"/>
+      <!-- paredes en perspectiva -->
+      <polygon points="0,0 395,545 395,1430 0,1920" fill="url(#wallG)"/>
+      <polygon points="1080,0 685,545 685,1430 1080,1920" fill="url(#wallG)"/>
+      <polygon points="0,0 395,545 685,545 1080,0" fill="#0a0a0d"/>
+      <polygon points="0,1920 395,1430 685,1430 1080,1920" fill="#08080a"/>
+      <rect x="395" y="545" width="290" height="885" fill="url(#backG)"/>
+      <!-- puertas laterales -->
+      <g fill="#0d0d10" stroke="#17171c" stroke-width="3">
+        <rect x="60" y="640" width="150" height="430" transform="skewY(9)"/>
+        <rect x="60" y="1180" width="150" height="430" transform="skewY(-9)"/>
+        <rect x="870" y="640" width="150" height="430" transform="skewY(-9)"/>
+        <rect x="870" y="1180" width="150" height="430" transform="skewY(9)"/>
+      </g>
+      <!-- puerta abierta / destruida -->
+      <polygon points="865,700 1010,660 1010,1140 865,1180" fill="#000"/>
+      <!-- sangre en paredes -->
+      <g fill="#4a0808" opacity=".8">
+        <path d="M120,760 q40,-60 90,-20 q-30,50 -10,90 q-60,10 -80,-70z"/>
+        <path d="M905,980 q50,-30 70,30 q-20,55 -75,40 q-25,-40 5,-70z"/>
+        <path d="M240,1350 q30,60 -10,110 q-50,-30 -30,-90 q25,-30 40,-20z"/>
+        <rect x="140" y="810" width="8" height="170" rx="4"/>
+        <rect x="920" y="1050" width="7" height="130" rx="3"/>
+        <rect x="255" y="1420" width="9" height="90" rx="4"/>
+      </g>
+      <!-- cadáveres en el piso -->
+      <g class="sil" opacity=".92">
+        <ellipse cx="300" cy="1640" rx="130" ry="46"/>
+        <ellipse cx="330" cy="1600" rx="52" ry="40"/>
+        <rect x="180" y="1560" width="160" height="26" rx="13" transform="rotate(-14 260 1573)"/>
+        <ellipse cx="810" cy="1560" rx="120" ry="42"/>
+        <rect x="740" y="1470" width="150" height="24" rx="12" transform="rotate(24 815 1482)"/>
+      </g>
+      <g fill="#3d0606" opacity=".75">
+        <ellipse cx="320" cy="1690" rx="180" ry="48"/>
+        <ellipse cx="830" cy="1600" rx="150" ry="40"/>
+      </g>
+      <!-- criatura al fondo -->
+      <g id="c1" opacity="0">
+        <ellipse cx="540" cy="830" rx="46" ry="58" fill="#000"/>
+        <path d="M494,880 q46,-24 92,0 l18,240 q-64,30 -128,0z" fill="#000"/>
+        <rect x="500" y="1100" width="17" height="180" rx="8" fill="#000" transform="rotate(9 508 1190)"/>
+        <rect x="566" y="1100" width="17" height="190" rx="8" fill="#000" transform="rotate(-13 574 1195)"/>
+        <rect x="470" y="900" width="13" height="200" rx="6" fill="#000" transform="rotate(24 476 1000)"/>
+        <rect x="600" y="900" width="13" height="210" rx="6" fill="#000" transform="rotate(-31 606 1005)"/>
+        <circle cx="526" cy="822" r="7" fill="#7d0f0f"/><circle cx="556" cy="822" r="7" fill="#7d0f0f"/>
+      </g>
+    </svg>
+    <div class="fog" id="f1a" style="left:-200px;top:900px;width:900px;height:500px"></div>
+    <div class="fog" id="f1b" style="left:500px;top:1250px;width:800px;height:420px"></div>
+    <!-- luz roja de emergencia -->
+    <div class="abs" id="red1" style="inset:0;background:radial-gradient(ellipse 90% 55% at 50% 30%, rgba(190,10,10,.55), rgba(120,0,0,.12) 55%, transparent 75%);opacity:.5"></div>
+    <div class="dust" id="d1"></div><div class="dust" id="d2"></div><div class="dust" id="d3"></div>
+    <div class="dust" id="d4"></div><div class="dust" id="d5"></div><div class="dust" id="d6"></div>
+    <!-- tipografía -->
+    <div class="k" id="k1a" style="top:430px;font-size:96px;letter-spacing:6px">EL MUNDO TERMINÓ</div>
+    <div class="k" id="k1b" style="top:560px;font-size:210px;color:#b31212">19 DÍAS</div>
+    <div class="k" id="k1c" style="top:1120px;font-size:78px;letter-spacing:4px">UNA RAZÓN PARA SEGUIR VIVO</div>
+    <div class="k" id="k1d" style="top:1250px;font-size:170px;color:#e8c14a">SU HIJA</div>
+  </div>
+
+  <!-- ================= ESCENA 2 — LA TRAICIÓN ================= -->
+  <div class="scene" id="s2">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+      <rect width="1080" height="1920" fill="#07070a"/>
+      <rect x="0" y="1500" width="1080" height="420" fill="#040405"/>
+      <!-- pared -->
+      <rect x="140" y="330" width="800" height="1180" fill="#101015"/>
+      <g fill="#0c0c10" opacity=".8"><rect x="180" y="420" width="720" height="6"/><rect x="180" y="700" width="720" height="6"/><rect x="180" y="980" width="720" height="6"/></g>
+      <!-- marco de puerta -->
+      <rect x="330" y="480" width="420" height="1030" fill="#050506"/>
+      <rect x="330" y="480" width="420" height="1030" fill="none" stroke="#26262d" stroke-width="14"/>
+      <!-- interior iluminado (se revela al abrir) -->
+      <g id="doorInterior" opacity="0">
+        <rect x="344" y="494" width="392" height="1002" fill="#2a2118"/>
+        <rect x="344" y="494" width="392" height="1002" fill="url(#innerG)"/>
+        <defs><linearGradient id="innerG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a26"/><stop offset="1" stop-color="#171208"/></linearGradient></defs>
+        <!-- familia -->
+        <g fill="#08080a">
+          <ellipse cx="470" cy="880" rx="44" ry="52"/><path d="M426,930 q44,-22 88,0 l14,300 q-58,26 -116,0z"/>
+          <ellipse cx="640" cy="850" rx="50" ry="58"/><path d="M590,910 q50,-24 100,0 l16,340 q-66,28 -132,0z"/>
+          <ellipse cx="560" cy="1060" rx="30" ry="36"/><path d="M530,1096 q30,-14 60,0 l10,150 q-40,16 -80,0z"/>
+        </g>
+        <!-- brazo del padre señalando -->
+        <g id="dadArm" fill="#08080a" style="transform-origin:640px 950px">
+          <rect x="470" y="930" width="180" height="34" rx="17" transform="rotate(-14 560 947)"/>
+          <circle cx="466" cy="966" r="20"/>
+        </g>
+      </g>
+      <!-- hoja de la puerta -->
+      <g id="doorLeaf" style="transform-origin:330px 1000px">
+        <rect id="doorRect" x="330" y="480" width="420" height="1030" fill="#15151b" stroke="#2b2b33" stroke-width="8"/>
+        <circle cx="700" cy="1010" r="16" fill="#3a3a44"/>
+      </g>
+      <!-- Marcos fuera -->
+      <g id="marcos2">
+        <ellipse cx="190" cy="1010" rx="56" ry="64" fill="#0a0a0c"/>
+        <path d="M134,1074 q56,-28 112,0 l20,380 q-76,32 -152,0z" fill="#0a0a0c"/>
+        <rect x="200" y="1080" width="30" height="230" rx="15" fill="#0a0a0c" id="m2arm" style="transform-origin:210px 1095px"/>
+        <rect x="140" y="1440" width="34" height="260" rx="16" fill="#0a0a0c"/>
+        <rect x="205" y="1440" width="34" height="260" rx="16" fill="#0a0a0c" transform="rotate(-6 222 1560)"/>
+        <!-- mochila + herida roja -->
+        <ellipse cx="150" cy="1160" rx="34" ry="60" fill="#111"/>
+        <circle cx="222" cy="1150" r="12" fill="#5a0a0a"/>
+      </g>
+    </svg>
+    <div class="abs" id="red2" style="inset:0;background:radial-gradient(ellipse 80% 50% at 55% 35%, rgba(180,15,15,.35), transparent 70%);opacity:.4"></div>
+    <div class="k" id="k2a" style="top:300px;font-size:150px;color:#c11212;transform:rotate(-4deg)">¡ESTÁ MORDIDO!</div>
+    <div class="k" id="k2b" style="top:1620px;font-size:96px;letter-spacing:4px">PISO 14</div>
+  </div>
+
+  <!-- ================= ESCENA 3 — ESCALERAS ================= -->
+  <div class="scene" id="s3">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+      <rect width="1080" height="1920" fill="#05060a"/>
+      <defs><radialGradient id="exitG" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#93a9c6" stop-opacity=".34"/>
+        <stop offset="1" stop-color="#93a9c6" stop-opacity="0"/>
+      </radialGradient></defs>
+      <circle cx="880" cy="600" r="340" fill="url(#exitG)"/>
+      <!-- escalera: zigzag -->
+      <g id="stairs" fill="#0b0c11" stroke="#171a22" stroke-width="4">
+        <path d="M-40,1750 h180 v-110 h180 v-110 h180 v-110 h180 v-110 h180 v-110 h180 v110 h-1040z" opacity="0"/>
+        <g id="steps"></g>
+      </g>
+      <!-- barandal -->
+      <path id="rail" d="M60,1800 L1020,640" stroke="#3b445e" stroke-width="14" fill="none"/>
+      <g stroke="#2e3549" stroke-width="8">
+        <line x1="140" y1="1760" x2="140" y2="1870"/><line x1="360" y1="1500" x2="360" y2="1610"/>
+        <line x1="580" y1="1240" x2="580" y2="1350"/><line x1="800" y1="980" x2="800" y2="1090"/>
+      </g>
+      <!-- Marcos corriendo -->
+      <g id="m3">
+        <ellipse cx="0" cy="-160" rx="50" ry="58" fill="#0a0a0c"/>
+        <path d="M-52,-104 q52,-26 104,0 l16,210 q-68,30 -136,0z" fill="#0a0a0c"/>
+        <rect x="34" y="-90" width="26" height="180" rx="13" fill="#0a0a0c" transform="rotate(-38 47 -10)"/>
+        <rect x="-58" y="-90" width="26" height="170" rx="13" fill="#0a0a0c" transform="rotate(30 -45 -5)"/>
+        <rect x="-40" y="90" width="30" height="230" rx="15" fill="#0a0a0c" transform="rotate(24 -25 200)"/>
+        <rect x="12" y="90" width="30" height="240" rx="15" fill="#0a0a0c" transform="rotate(-30 27 205)"/>
+        <ellipse cx="-20" cy="-40" rx="30" ry="52" fill="#15100e"/>
+      </g>
+      <!-- infectados que persiguen -->
+      <g id="z1">
+        <ellipse cx="0" cy="-130" rx="44" ry="50" fill="#08080a"/>
+        <path d="M-46,-84 q46,-24 92,0 l30,150 q-80,44 -152,6z" fill="#08080a"/>
+        <rect x="36" y="-70" width="22" height="170" rx="11" fill="#08080a" transform="rotate(-68 47 15)"/>
+        <rect x="-56" y="-70" width="22" height="160" rx="11" fill="#08080a" transform="rotate(52 -45 10)"/>
+        <rect x="-30" y="60" width="26" height="200" rx="13" fill="#08080a" transform="rotate(-18 -17 160)"/>
+        <rect x="10" y="60" width="26" height="210" rx="13" fill="#08080a" transform="rotate(21 23 165)"/>
+        <circle cx="-14" cy="-138" r="6" fill="#6d0d0d"/><circle cx="14" cy="-138" r="6" fill="#6d0d0d"/>
+      </g>
+      <g id="z2">
+        <ellipse cx="0" cy="-110" rx="40" ry="46" fill="#08080a"/>
+        <path d="M-42,-68 q42,-20 84,0 l44,96 q-96,52 -176,8z" fill="#08080a"/>
+        <rect x="34" y="-56" width="20" height="150" rx="10" fill="#08080a" transform="rotate(-84 44 19)"/>
+        <rect x="-52" y="-56" width="20" height="140" rx="10" fill="#08080a" transform="rotate(68 -42 14)"/>
+        <rect x="-34" y="30" width="24" height="180" rx="12" fill="#08080a" transform="rotate(-34 -22 120)"/>
+        <rect x="8" y="30" width="24" height="190" rx="12" fill="#08080a" transform="rotate(38 20 125)"/>
+        <circle cx="-12" cy="-116" r="5" fill="#6d0d0d"/><circle cx="12" cy="-116" r="5" fill="#6d0d0d"/>
+      </g>
+      <!-- arrastrador -->
+      <g id="z3">
+        <ellipse cx="0" cy="0" rx="46" ry="34" fill="#08080a"/>
+        <path d="M-40,-20 q40,-34 84,-4 l60,44 q-90,42 -160,14z" fill="#08080a"/>
+        <rect x="30" y="-10" width="18" height="130" rx="9" fill="#08080a" transform="rotate(-102 39 55)"/>
+        <rect x="-30" y="10" width="18" height="120" rx="9" fill="#08080a" transform="rotate(96 -21 70)"/>
+        <circle cx="-10" cy="-8" r="5" fill="#6d0d0d"/><circle cx="14" cy="-8" r="5" fill="#6d0d0d"/>
+      </g>
+    </svg>
+    <div class="fog" id="f3a" style="left:-150px;top:1300px;width:1000px;height:460px"></div>
+    <div class="abs" id="blue3" style="inset:0;background:radial-gradient(ellipse 85% 62% at 45% 52%, rgba(46,96,170,.40), transparent 74%);opacity:.7"></div>
+    <!-- dibujo infantil -->
+    <div class="abs" id="drawing" style="left:190px;top:560px;width:700px;height:820px;opacity:0;transform-origin:50% 50%">
+      <svg width="700" height="820" viewBox="0 0 700 820">
+        <defs>
+          <filter id="crumple"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26"/></filter>
+          <linearGradient id="paperG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe9d8"/><stop offset=".5" stop-color="#ddd5c0"/><stop offset="1" stop-color="#c9c0a8"/></linearGradient>
+        </defs>
+        <g filter="url(#crumple)">
+          <rect x="20" y="20" width="660" height="780" rx="8" fill="url(#paperG)"/>
+          <!-- pliegues -->
+          <path d="M40,300 L660,260 M340,30 L370,790" stroke="#b3a98e" stroke-width="4" fill="none" opacity=".7"/>
+          <!-- figura padre -->
+          <g stroke="#2b2b33" stroke-width="10" fill="none" stroke-linecap="round">
+            <circle cx="250" cy="240" r="52"/>
+            <line x1="250" y1="292" x2="250" y2="470"/>
+            <line x1="250" y1="340" x2="345" y2="405"/>
+            <line x1="250" y1="470" x2="195" y2="600"/>
+            <line x1="250" y1="470" x2="305" y2="600"/>
+          </g>
+          <!-- niña vestido amarillo -->
+          <g stroke="#c9a514" stroke-width="9" fill="none" stroke-linecap="round">
+            <circle cx="430" cy="380" r="40"/>
+            <path d="M430,420 L430,500" stroke="#c9a514"/>
+            <path d="M392,520 L430,440 L470,520 Z" fill="#f5d54a" stroke="#c9a514" stroke-width="8"/>
+            <line x1="430" y1="500" x2="400" y2="590"/>
+            <line x1="430" y1="500" x2="462" y2="590"/>
+            <line x1="430" y1="455" x2="352" y2="410"/>
+          </g>
+          <!-- manos tomadas -->
+          <circle cx="348" cy="407" r="14" fill="#f5d54a" stroke="#2b2b33" stroke-width="6"/>
+          <!-- sol y nube -->
+          <circle cx="570" cy="150" r="46" fill="none" stroke="#e0a91c" stroke-width="8"/>
+          <g stroke="#e0a91c" stroke-width="7"><line x1="570" y1="70" x2="570" y2="46"/><line x1="640" y1="150" x2="666" y2="150"/><line x1="620" y1="100" x2="640" y2="80"/><line x1="620" y1="200" x2="642" y2="220"/></g>
+          <text x="350" y="720" font-family="Caveat" font-size="96" fill="#22305c" text-anchor="middle" transform="rotate(-3 350 720)">Papá y Sofi</text>
+        </g>
+      </svg>
+    </div>
+    <div class="dust" id="d7"></div><div class="dust" id="d8"></div><div class="dust" id="d9"></div>
+  </div>
+
+  <!-- ================= ESCENA 4 — LA HABITACIÓN ================= -->
+  <div class="scene" id="s4">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+      <rect width="1080" height="1920" fill="#06060a"/>
+      <rect x="0" y="1350" width="1080" height="570" fill="#0a0a0f"/>
+      <!-- pared con dibujos -->
+      <rect x="90" y="300" width="900" height="1060" fill="#101017"/>
+      <g stroke="#5a5466" stroke-width="5" fill="none" opacity=".65">
+        <rect x="150" y="400" width="150" height="120" transform="rotate(-5 225 460)"/>
+        <path d="M175,470 l25,-40 l25,40 M225,470 v-40"/>
+        <circle cx="380" cy="470" r="46"/>
+        <path d="M540,420 h130 v90 h-130z M560,510 v40 M640,510 v40"/>
+        <path d="M760,430 q40,-50 80,0 q-10,60 -80,40z"/>
+        <path d="M160,640 q60,-40 120,10 q-40,70 -120,30z"/>
+      </g>
+      <!-- cama -->
+      <g>
+        <rect x="560" y="1120" width="460" height="230" rx="18" fill="#14141c"/>
+        <rect x="560" y="1090" width="60" height="260" rx="14" fill="#1b1b25"/>
+        <rect x="600" y="1140" width="150" height="70" rx="14" fill="#232331"/>
+        <!-- muñeca -->
+        <g transform="translate(840,1060)">
+          <circle cx="0" cy="0" r="38" fill="#cbbfa8"/>
+          <circle cx="-13" cy="-4" r="7" fill="#000"/><circle cx="13" cy="-4" r="7" fill="#000"/>
+          <path d="M-8,16 q8,10 16,0" stroke="#000" stroke-width="4" fill="none"/>
+          <path d="M-30,44 L0,30 L30,44 L24,110 L-24,110 Z" fill="#5c1010"/>
+          <path d="M-30,52 L-58,96 M30,52 L58,96" stroke="#cbbfa8" stroke-width="12" stroke-linecap="round"/>
+        </g>
+      </g>
+      <!-- juguetes tirados -->
+      <g fill="#1d1d28">
+        <rect x="180" y="1440" width="86" height="86" transform="rotate(14 223 1483)"/>
+        <rect x="330" y="1540" width="70" height="70" transform="rotate(-22 365 1575)"/>
+        <circle cx="520" cy="1520" r="52"/><path d="M470,1520 h100 M520,1470 v100" stroke="#06060a" stroke-width="8"/>
+        <rect x="700" y="1560" width="120" height="44" rx="22" transform="rotate(-9 760 1582)"/>
+        <rect x="140" y="1660" width="200" height="40" rx="20" transform="rotate(6 240 1680)"/>
+      </g>
+      <!-- manchas de sangre -->
+      <g fill="#450707" opacity=".85">
+        <ellipse cx="420" cy="1700" rx="90" ry="34"/><circle cx="520" cy="1730" r="14"/><circle cx="470" cy="1755" r="9"/>
+        <ellipse cx="960" cy="1300" rx="46" ry="22"/>
+      </g>
+      <!-- Marcos entrando (silueta) -->
+      <g id="m4" opacity="0">
+        <ellipse cx="120" cy="960" rx="54" ry="62" fill="#08080a"/>
+        <path d="M66,1022 q54,-26 108,0 l18,370 q-72,30 -144,0z" fill="#08080a"/>
+        <rect x="70" y="1380" width="34" height="250" rx="16" fill="#08080a"/>
+        <rect x="140" y="1380" width="34" height="250" rx="16" fill="#08080a"/>
+      </g>
+      <!-- luz de la puerta entreabierta -->
+      <g id="doorLight" opacity="0">
+        <polygon points="0,760 130,700 130,1560 0,1650" fill="#3a3323" opacity=".8"/>
+      </g>
+    </svg>
+    <div class="abs" id="blue4" style="inset:0;background:radial-gradient(ellipse 90% 60% at 55% 45%, rgba(70,60,140,.22), transparent 75%);opacity:.6"></div>
+    <div class="dust" id="d10"></div><div class="dust" id="d11"></div><div class="dust" id="d12"></div>
+    <!-- PRIMER PLANO: grabador -->
+    <div class="abs" id="rec" style="left:240px;top:520px;width:600px;height:760px;opacity:0;transform-origin:50% 50%">
+      <svg width="600" height="760" viewBox="0 0 600 760">
+        <rect x="40" y="30" width="520" height="700" rx="46" fill="#181820" stroke="#33333f" stroke-width="10"/>
+        <rect x="86" y="86" width="428" height="230" rx="18" fill="#0a1410" stroke="#26262f" stroke-width="6"/>
+        <circle cx="140" cy="150" r="18" fill="#c01818" id="recDot"/>
+        <text x="190" y="162" font-family="Oswald" font-size="46" fill="#d04545" letter-spacing="6">REC</text>
+        <!-- waveform -->
+        <g id="wave" fill="#37d67a">
+          <rect x="110" y="230" width="26" height="60" rx="13"/><rect x="156" y="210" width="26" height="100" rx="13"/>
+          <rect x="202" y="240" width="26" height="40" rx="13"/><rect x="248" y="200" width="26" height="120" rx="13"/>
+          <rect x="294" y="226" width="26" height="68" rx="13"/><rect x="340" y="248" width="26" height="24" rx="13"/>
+          <rect x="386" y="216" width="26" height="88" rx="13"/><rect x="432" y="236" width="26" height="48" rx="13"/>
+          <rect x="478" y="206" width="26" height="108" rx="13"/>
+        </g>
+        <!-- rejilla de altavoz -->
+        <g fill="#0c0c11">
+          <circle cx="170" cy="430" r="14"/><circle cx="230" cy="430" r="14"/><circle cx="290" cy="430" r="14"/>
+          <circle cx="350" cy="430" r="14"/><circle cx="410" cy="430" r="14"/>
+          <circle cx="170" cy="490" r="14"/><circle cx="230" cy="490" r="14"/><circle cx="290" cy="490" r="14"/>
+          <circle cx="350" cy="490" r="14"/><circle cx="410" cy="490" r="14"/>
+          <circle cx="170" cy="550" r="14"/><circle cx="230" cy="550" r="14"/><circle cx="290" cy="550" r="14"/>
+          <circle cx="350" cy="550" r="14"/><circle cx="410" cy="550" r="14"/>
+        </g>
+        <rect x="150" y="630" width="300" height="66" rx="33" fill="#22222c"/>
+        <circle cx="300" cy="663" r="24" fill="#3a3a48"/>
+      </svg>
+    </div>
+    <div class="k" id="k4a" style="top:300px;font-size:108px;color:#e8dca8;font-family:'Caveat';font-weight:700">¿Papá…?</div>
+  </div>
+
+  <!-- ================= ESCENA 5 — EL REENCUENTRO ================= -->
+  <div class="scene" id="s5">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+      <rect width="1080" height="1920" fill="#04050a"/>
+      <polygon points="0,0 395,545 395,1430 0,1920" fill="#0b0c12"/>
+      <polygon points="1080,0 685,545 685,1430 1080,1920" fill="#0b0c12"/>
+      <polygon points="0,0 395,545 685,545 1080,0" fill="#080910"/>
+      <polygon points="0,1920 395,1430 685,1430 1080,1920" fill="#070810"/>
+      <rect x="395" y="545" width="290" height="885" fill="#05060c"/>
+      <g fill="#0a0b11" stroke="#14161f" stroke-width="3">
+        <rect x="60" y="700" width="140" height="400" transform="skewY(9)"/>
+        <rect x="880" y="700" width="140" height="400" transform="skewY(-9)"/>
+      </g>
+      <!-- Marcos de espaldas (primer plano inferior) -->
+      <g id="m5">
+        <ellipse cx="540" cy="1560" rx="240" ry="270" fill="#070709"/>
+        <path d="M300,1640 q240,-120 480,0 l60,340 h-600z" fill="#070709"/>
+        <ellipse cx="540" cy="1500" rx="150" ry="170" fill="#0a0a0c"/>
+        <path d="M420,1420 q120,-90 240,0 q-30,-140 -120,-150 q-90,10 -120,150z" fill="#050506"/>
+      </g>
+      <!-- figura con vestido amarillo al fondo -->
+      <g id="sofiFig" style="transform-origin:540px 1180px">
+        <ellipse cx="540" cy="1108" rx="34" ry="40" fill="#0b0b0d"/>
+        <path d="M506,1148 q34,-16 68,0 l10,120 q-44,20 -88,0z" fill="#c9a514"/>
+        <path d="M500,1268 l40,-100 l42,100 z" fill="#e8c14a"/>
+        <rect x="514" y="1270" width="14" height="86" rx="7" fill="#0b0b0d"/>
+        <rect x="556" y="1270" width="14" height="86" rx="7" fill="#0b0b0d"/>
+        <rect x="494" y="1152" width="13" height="90" rx="6" fill="#0b0b0d" transform="rotate(16 500 1197)"/>
+        <rect x="574" y="1152" width="13" height="90" rx="6" fill="#0b0b0d" transform="rotate(-16 580 1197)"/>
+        <path d="M506,1090 q34,-46 68,0 q6,-58 -34,-64 q-40,6 -34,64z" fill="#0b0b0d"/>
+      </g>
+      <!-- halo tenue detrás de la figura -->
+      <ellipse id="halo" cx="540" cy="1160" rx="190" ry="260" fill="none" stroke="#3f4a6b" stroke-width="60" opacity=".12"/>
+    </svg>
+    <div class="abs" id="blue5" style="inset:0;background:radial-gradient(ellipse 80% 55% at 50% 38%, rgba(50,80,150,.3), transparent 72%);opacity:.55"></div>
+    <div class="dust" id="d13"></div><div class="dust" id="d14"></div><div class="dust" id="d15"></div>
+    <div class="k" id="k5a" style="top:330px;font-size:190px;color:#e8c14a;opacity:0">¿SOFI…?</div>
+  </div>
+
+  <!-- ================= ESCENA 6 — EL FINAL ================= -->
+  <div class="scene" id="s6">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+      <rect width="1080" height="1920" fill="#030304"/>
+      <rect x="0" y="1300" width="1080" height="620" fill="#060607"/>
+      <!-- pared tenue -->
+      <rect x="120" y="360" width="840" height="960" fill="#0a0a0e"/>
+      <g stroke="#191921" stroke-width="5" fill="none" opacity=".7">
+        <rect x="200" y="460" width="140" height="110" transform="rotate(-4 270 515)"/>
+        <path d="M680,470 q50,-40 100,10 q-30,60 -100,30z"/>
+      </g>
+      <!-- cama al fondo -->
+      <rect x="700" y="1120" width="330" height="200" rx="16" fill="#0e0e14"/>
+      <defs><radialGradient id="glow6" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#5a4620" stop-opacity=".9"/>
+        <stop offset=".55" stop-color="#3a2e14" stop-opacity=".42"/>
+        <stop offset="1" stop-color="#3a2e14" stop-opacity="0"/>
+      </radialGradient></defs>
+      <ellipse cx="580" cy="1380" rx="430" ry="400" fill="url(#glow6)"/>
+      <!-- abrazo: Marcos arrodillado + Sofía -->
+      <g id="embrace">
+        <!-- Marcos arrodillado -->
+        <g fill="#070709">
+          <ellipse cx="470" cy="1180" rx="96" ry="110"/>
+          <path d="M378,1266 q92,-46 184,0 l30,300 q-124,52 -244,0z"/>
+          <path d="M400,1560 q70,60 160,20 l-10,120 q-90,30 -160,-30z"/>
+          <!-- brazos alrededor de la niña -->
+          <path d="M540,1300 q120,-30 170,60 q-40,60 -110,40" fill="none" stroke="#070709" stroke-width="56" stroke-linecap="round"/>
+          <path d="M420,1310 q-60,80 10,150" fill="none" stroke="#070709" stroke-width="52" stroke-linecap="round"/>
+          <!-- cabeza apoyada -->
+          <ellipse cx="580" cy="1230" rx="74" ry="84" transform="rotate(18 580 1230)"/>
+        </g>
+        <!-- Sofía (vestido amarillo apagado) abrazando -->
+        <g id="sofi6">
+          <path d="M612,1300 q64,-30 128,0 l18,220 q-84,36 -164,0z" fill="#8a7a2e"/>
+          <path d="M600,1520 l76,-190 l80,190 z" fill="#a08c34"/>
+          <ellipse cx="676" cy="1236" rx="62" ry="70" fill="#0a0a0c"/>
+          <path d="M616,1230 q60,-96 122,-6 q14,-96 -60,-112 q-76,16 -62,118z" fill="#08080a"/>
+          <!-- brazos deformes alrededor del cuello -->
+          <path d="M620,1330 q-120,-40 -160,60" fill="none" stroke="#8a7a2e" stroke-width="40" stroke-linecap="round"/>
+          <path d="M740,1330 q60,60 -10,130" fill="none" stroke="#8a7a2e" stroke-width="40" stroke-linecap="round"/>
+          <!-- manos -->
+          <g fill="#a89a8a">
+            <path d="M452,1382 l-34,26 m34,-26 l-26,36 m26,-36 l-14,42" stroke="#a89a8a" stroke-width="10" stroke-linecap="round"/>
+            <path d="M726,1462 l30,26 m-30,-26 l36,14 m-36,-14 l38,-4" stroke="#a89a8a" stroke-width="10" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+      <!-- arma que cae -->
+      <g id="gun" fill="#0c0c10">
+        <rect x="0" y="0" width="86" height="26" rx="8"/>
+        <rect x="60" y="18" width="26" height="44" rx="8"/>
+      </g>
+    </svg>
+    <div class="abs" id="warm6" style="inset:0;background:radial-gradient(ellipse 60% 45% at 55% 66%, rgba(140,110,40,.16), transparent 70%);opacity:.5"></div>
+  </div>
+
+  </div><!-- /cam -->
+
+  <!-- caras jumpscare (globales) -->
+  <div id="face1"></div>
+  <div id="face2"></div>
+  <div id="flash"></div>
+  <div id="dark"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+  <div id="subs"><div class="line" id="sub0"></div></div>
+  <div id="finaltext">Llegó hasta ella.<br>Pero ya era demasiado tarde</div>
+</div>
+
+<script>
+const TL = __TIMELINE__;
+const L = Object.fromEntries(TL.map(x => [x.id, x]));
+const DUR = 60, FPS = 30;
+const $ = id => document.getElementById(id);
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const smooth = x => x * x * (3 - 2 * x);
+const S = (t, a, b) => smooth(seg(t, a, b));           // suave 0..1
+const lerp = (a, b, x) => a + (b - a) * x;
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+const op = (el, v) => { el.style.opacity = v; };
+const tr = (el, v) => { el.style.transform = v; };
+
+/* ---------- grano de película (6 variantes pre-generadas) ---------- */
+const grainURLs = [];
+for (let i = 0; i < 6; i++) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const ctx = c.getContext('2d'); const img = ctx.createImageData(256, 256);
+  for (let p = 0; p < img.data.length; p += 4) {
+    const v = 40 + rnd(i * 10000 + p) * 175;
+    img.data[p] = img.data[p+1] = img.data[p+2] = v; img.data[p+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0); grainURLs.push(c.toDataURL());
+}
+
+/* ---------- caras jumpscare ---------- */
+function faceSVG(kind) {
+  const skin = kind === 'sofi' ? '#cfc2b4' : '#8b9a7c';
+  const hair = kind === 'sofi'
+    ? `<path d="M200,760 q60,-420 340,-440 q280,20 340,440 q40,-380 -80,-530 q-260,-140 -520,0 q-120,150 -80,530z" fill="#0c0a09"/>
+       <path d="M212,780 q-40,340 40,560 q-140,-240 -60,-560z" fill="#0c0a09"/>
+       <path d="M868,780 q40,340 -40,560 q140,-240 60,-560z" fill="#0c0a09"/>` : '';
+  const tone = kind === 'sofi' ? '#3a2f28' : '#38412f';
+  return `
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+    <rect width="1080" height="1920" fill="#030303"/>
+    ${hair}
+    <g id="${kind}Face">
+      <ellipse cx="540" cy="880" rx="345" ry="415" fill="${skin}"/>
+      <ellipse cx="540" cy="880" rx="345" ry="415" fill="url(#vg${kind})"/>
+      <defs><radialGradient id="vg${kind}" cx=".5" cy=".42" r=".75">
+        <stop offset=".55" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.85)"/>
+      </radialGradient></defs>
+      ${hair}
+      <!-- venas / grietas -->
+      <g stroke="${tone}" stroke-width="7" fill="none" opacity=".8">
+        <path d="M320,640 q60,60 40,140"/><path d="M770,620 q-70,70 -44,150"/>
+        <path d="M420,1180 q60,50 40,120"/><path d="M680,1190 q-50,60 -26,110"/>
+        <path d="M540,540 v90"/>
+      </g>
+      <!-- cuencas -->
+      <ellipse cx="418" cy="800" rx="118" ry="132" fill="#000"/>
+      <ellipse cx="672" cy="790" rx="124" ry="138" fill="#000"/>
+      <ellipse cx="418" cy="800" rx="118" ry="132" fill="none" stroke="#2c0808" stroke-width="10"/>
+      <ellipse cx="672" cy="790" rx="124" ry="138" fill="none" stroke="#2c0808" stroke-width="10"/>
+      <!-- brillo mínimo en los ojos -->
+      <circle cx="446" cy="836" r="14" fill="#571010" opacity=".8"/>
+      <circle cx="702" cy="824" r="14" fill="#571010" opacity=".8"/>
+      <!-- nariz -->
+      <path d="M540,880 q-46,120 6,150 q60,-16 44,-66 q-10,-50 -50,-84z" fill="rgba(0,0,0,.35)"/>
+      <!-- MANDÍBULA desencajada -->
+      <g id="${kind}Jaw" style="transform-origin:540px 1060px">
+        <path d="M250,1060 q290,110 580,-10 q30,240 -60,330 q-230,120 -470,10 q-80,-110 -50,-330z" fill="${skin}"/>
+        <path d="M250,1060 q290,110 580,-10 q14,60 8,110 q-300,110 -596,4 q-6,-64 8,-104z" fill="#000"/>
+        <!-- dientes -->
+        <path d="M300,1096 l46,74 l44,-56 l50,80 l46,-64 l50,84 l48,-62 l50,80 l46,-58 l48,70 l44,-52 l40,58 l-10,60 q-270,90 -550,-2 l-24,-80z" fill="#d8d2c0"/>
+        <path d="M318,1180 q250,90 500,-6 l6,44 q-260,96 -516,2z" fill="#1a0505"/>
+        <!-- sangre -->
+        <path d="M340,1240 q10,140 -6,240" stroke="#4a0a0a" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M730,1230 q-8,130 6,210" stroke="#4a0a0a" stroke-width="12" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>`;
+}
+$('face1').innerHTML = faceSVG('cre');
+$('face2').innerHTML = faceSVG('sofi');
+
+/* ---------- escalones (generados) ---------- */
+(function buildSteps() {
+  const g = $('steps'); let d = '';
+  for (let i = 0; i < 9; i++) {
+    const x = -60 + i * 130, y = 1860 - i * 128;
+    d += `<rect x="${x}" y="${y}" width="132" height="130" fill="#101320" stroke="#2b3348" stroke-width="4"/>`;
+  }
+  g.innerHTML = d;
+})();
+
+/* ================= ANIMACIÓN ================= */
+function sceneVis(t, a, b, fade = 0.10) {
+  if (t < a - fade || t >= b + fade) return 0;
+  if (t < a) return (t - (a - fade)) / fade;
+  if (t >= b) return 1 - (t - b) / fade;
+  return 1;
+}
+
+function shakeAmp(t) {
+  let a = 0;
+  if (t >= 16.32 && t < 16.60) a = 14;              // portazo
+  if (t >= 16.60 && t < 17.55) a = 30;              // jumpscare 1
+  if (t >= 17.55 && t < 21.0) a = 10;               // persecución
+  if (t >= 44.60 && t < 46.60) a = 38;              // jumpscare 2
+  if (t >= 46.60 && t < 47.30) a = 16;
+  if (t >= 52.2 && t < 54.05) a = 2.5;              // sollozo
+  return a;
+}
+
+function s1(t) {
+  $('s1').style.opacity = sceneVis(t, -0.2, 7.75);
+  if (t > 7.9) return;
+  const p = S(t, 0, 7.75);
+  tr($('cam'), 'scale(1)');
+  // dolly-in lento
+  const sc = lerp(1.03, 1.10, p);
+  tr($('s1').querySelector('svg'), `scale(${sc}) translate(${-20*p}px, ${-40*p}px)`);
+  // parpadeo luz roja
+  const fl = 0.45 + 0.55 * rnd(Math.floor(t * 14));
+  if (rnd(Math.floor(t * 6.3)) > 0.82) op($('red1'), fl * 0.15);
+  else op($('red1'), fl * 0.55);
+  // niebla
+  tr($('f1a'), `translateX(${Math.sin(t * 0.7) * 130}px)`);
+  tr($('f1b'), `translateX(${Math.sin(t * 0.5 + 2) * -160}px)`);
+  // polvo
+  for (let i = 1; i <= 6; i++) {
+    const el = $('d' + i), r1 = rnd(i * 31), r2 = rnd(i * 57);
+    el.style.left = (80 + r1 * 920) + 'px';
+    el.style.top = (300 + ((r2 * 1300 + t * (18 + r1 * 30)) % 1400)) + 'px';
+    el.style.opacity = 0.15 + 0.25 * Math.abs(Math.sin(t * 2 + i));
+  }
+  // criatura fugaz
+  const c = $('c1');
+  if (t > 5.3 && t < 6.7) {
+    const app = t < 5.9 ? seg(t, 5.3, 5.9) : 1 - seg(t, 6.2, 6.7);
+    op(c, app * (0.35 + 0.65 * rnd(Math.floor(t * 24))));
+    tr(c, `scale(${lerp(0.7, 1.05, app)})`, );
+    c.style.transformOrigin = '540px 1100px';
+  } else op(c, 0);
+  // tipografía sincronizada con el narrador
+  kinetic('k1a', t, 0.5, 3.2, { y: 60, s: 1.15 });
+  kinetic('k1b', t, 1.6, 5.4, { y: 90, s: 1.5, rot: -2 });
+  kinetic('k1c', t, 4.3, 6.9, { y: 50, s: 1.1 });
+  kinetic('k1d', t, 6.15, 7.9, { y: 70, s: 1.35 });
+}
+
+function kinetic(id, t, a, b, opt = {}) {
+  const el = $(id);
+  if (t < a || t > b) { op(el, 0); return; }
+  const inP = S(t, a, a + 0.30);
+  const outP = 1 - S(t, b - 0.35, b);
+  op(el, Math.min(inP, outP));
+  const y = lerp(opt.y || 60, 0, inP);
+  const s = lerp(opt.s || 1.2, 1, inP);
+  const rot = opt.rot || 0;
+  tr(el, `translateY(${y}px) scale(${s}) rotate(${rot}deg)`);
+}
+
+function s2(t) {
+  $('s2').style.opacity = sceneVis(t, 7.75, 17.0);
+  if (t < 7.6 || t > 17.1) return;
+  // la puerta se abre
+  const open = S(t, 8.38, 8.62);
+  tr($('doorLeaf'), `scaleX(${lerp(1, 0.06, open)})`);
+  op($('doorInterior'), open);
+  op($('doorRect'), 1 - open * 0.92);
+  // brazo del padre señalando
+  if (t > 8.6 && t < 11.6) {
+    const agit = Math.sin(t * 17) * 6 * (1 - S(t, 11.0, 11.6));
+    tr($('dadArm'), `rotate(${-14 + agit}deg)`);
+  }
+  // Marcos golpea (7.85-8.4)
+  if (t > 7.8 && t < 8.5) {
+    const k = Math.max(0, Math.sin((t - 7.8) * 22));
+    tr($('m2arm'), `rotate(${-10 - k * 38}deg)`);
+  } else tr($('m2arm'), 'rotate(-6deg)');
+  // reacción: Marcos retrocede al grito / puerta se cierra
+  const push = S(t, 15.9, 16.35);
+  const mx = lerp(0, -70, push);
+  tr($('marcos2'), `translateX(${mx}px)`);
+  const slam = t >= 16.32 ? 1 - S(t, 16.32, 16.44) : 0;
+  if (t > 16.3) {
+    tr($('doorLeaf'), `scaleX(${lerp(1, 1, 0)})`);
+    op($('doorInterior'), 0); op($('doorRect'), 1);
+    tr($('doorLeaf'), 'scaleX(1)');
+  }
+  op($('red2'), 0.35 + 0.3 * rnd(Math.floor(t * 11)));
+  kinetic('k2a', t, 8.85, 11.4, { y: 80, s: 1.4, rot: -4 });
+  kinetic('k2b', t, 12.2, 15.6, { y: 60, s: 1.2 });
+}
+
+function s3(t) {
+  $('s3').style.opacity = sceneVis(t, 17.0, 27.75);
+  if (t < 16.9 || t > 27.9) return;
+  const runP = seg(t, 17.2, 21.0);
+  // Marcos corre por las escaleras
+  const m = $('m3');
+  const x = lerp(120, 640, runP), y = lerp(1700, 860, runP);
+  const bob = Math.sin(t * 13) * 14 * (t < 21.2 ? 1 : 0);
+  tr(m, `translate(${x}px, ${y + bob}px) rotate(${Math.sin(t * 6.5) * 5}deg)`);
+  op(m, 1);
+  // infectados: persiguen y luego se quedan abajo
+  const zp = seg(t, 17.3, 21.2);
+  const zx = lerp(20, 430, zp), zy = lerp(1880, 1330, zp);
+  tr($('z1'), `translate(${zx}px, ${zy + Math.sin(t * 11) * 10}px) rotate(${Math.sin(t * 5.5) * 9}deg)`);
+  tr($('z2'), `translate(${lerp(-80, 300, zp)}px, ${lerp(1960, 1470, zp) + Math.sin(t * 9 + 2) * 12}px) rotate(${Math.sin(t * 4.5 + 1) * -12}deg)`);
+  tr($('z3'), `translate(${lerp(760, 560, zp)}px, ${lerp(1980, 1800, zp)}px)`);
+  op($('z3'), 1 - S(t, 20.6, 21.4));
+  // Marcos se esconde
+  if (t > 21.0) {
+    const hide = S(t, 21.0, 21.7);
+    tr(m, `translate(${lerp(640, 860, hide)}px, ${lerp(860, 1180, hide)}px) scale(${lerp(1, 0.8, hide)})`);
+    op($('z1'), 1 - S(t, 21.2, 22.0));
+    op($('z2'), 1 - S(t, 21.2, 22.0));
+  } else { op($('z1'), 1); op($('z2'), 1); }
+  // niebla
+  tr($('f3a'), `translateX(${Math.sin(t * 0.6) * 120}px)`);
+  // polvo
+  for (let i = 7; i <= 9; i++) {
+    const el = $('d' + i), r1 = rnd(i * 13);
+    el.style.left = (100 + r1 * 880) + 'px';
+    el.style.top = (400 + ((rnd(i * 7) * 1200 + t * 22) % 1300)) + 'px';
+    el.style.opacity = 0.2 + 0.2 * Math.abs(Math.sin(t * 1.7 + i));
+  }
+  // el dibujo
+  const dr = $('drawing');
+  const dIn = S(t, 21.6, 22.4), dZoom = S(t, 22.6, 24.2), dOut = S(t, 26.4, 27.2);
+  const rot = lerp(-14, -3, dIn);
+  const sc = lerp(0.5, 1.02, dIn) * lerp(1, 1.5, dZoom);
+  tr(dr, `translateY(${lerp(300, 0, dIn)}px) rotate(${rot}deg) scale(${sc})`);
+  op(dr, dIn * (1 - dOut));
+  // cambio a tono melancólico (azul) hacia el final
+  op($('blue3'), lerp(0.7, 1, S(t, 23.5, 27.0)));
+}
+
+function s4(t) {
+  $('s4').style.opacity = sceneVis(t, 27.75, 40.35);
+  if (t < 27.6 || t > 40.5) return;
+  const p = S(t, 27.9, 34.0);
+  const svg = $('s4').querySelector('svg');
+  tr(svg, `scale(${lerp(1.06, 1.0, p)}) translateY(${lerp(-30, 0, p)}px)`);
+  // Marcos entra
+  const ent = S(t, 28.2, 30.2);
+  op($('m4'), ent); op($('doorLight'), 1 - S(t, 33.0, 35.0));
+  tr($('m4'), `translateX(${lerp(-160, 0, ent)}px)`);
+  // grabador en primer plano
+  const recIn = S(t, 29.7, 30.8), recOut = S(t, 34.6, 36.2);
+  tr($('rec'), `scale(${lerp(0.55, 1, recIn)}) rotate(${lerp(-8, -2, recIn)}deg)`);
+  op($('rec'), recIn * (1 - recOut));
+  // REC parpadea y waveform activo durante la línea
+  const active = t >= L.s4_sofia_rec.start && t <= L.s4_sofia_rec.end;
+  op($('recDot'), active ? (0.35 + 0.65 * (Math.floor(t * 3) % 2)) : 0.5);
+  if (active) {
+    [...$('wave').children].forEach((bar, i) => {
+      const h = 24 + Math.abs(Math.sin(t * (7 + i * 1.7) + i)) * 96;
+      bar.setAttribute('height', h); bar.setAttribute('y', 290 - h / 2);
+    });
+  } else [...$('wave').children].forEach(b => b.setAttribute('height', 18));
+  // «¿Papá…?» — todo se congela
+  const qT = L.s4_sofia_q.start;
+  if (t >= qT) {
+    op($('k4a'), (0.3 + 0.7 * Math.abs(Math.sin(t * 2.2))) * S(t, qT, qT + 0.15));
+    tr($('m4'), `translateX(0px) rotate(${Math.sin(t * 3) * 0.6}deg)`);
+  } else op($('k4a'), 0);
+  op($('blue4'), 0.5 + 0.2 * S(t, 34, 40));
+}
+
+function s5(t) {
+  $('s5').style.opacity = sceneVis(t, 40.35, 51.0);
+  if (t < 40.2 || t > 51.1) return;
+  const ts = Math.min(t, 49.2);   // congelamiento tras "la música se detiene"
+  const fig = $('sofiFig');
+  // la figura se balancea / acerca
+  const app = S(ts, 40.4, 44.0);
+  const sc = lerp(0.55, 1.0, app);
+  tr(fig, `scale(${sc}) translateY(${Math.sin(ts * 1.4) * 8}px) rotate(${Math.sin(ts * 0.9) * 2}deg)`);
+  // levanta la cabeza
+  const head = S(ts, 42.4, 43.4);
+  fig.style.transformOrigin = '540px 1330px';
+  // Marcos reacciona
+  const mq = L.s5_marcos_q.start;
+  tr($('m5'), `translateY(${t >= mq ? Math.sin(t * 2.4) * 5 : 0}px) scale(${lerp(1, 1.03, S(ts, 41.6, 43))})`);
+  $('m5').style.transformOrigin = '540px 1800px';
+  op($('k5a'), t >= mq && t < mq + 1.6 ? Math.min(1, S(t, mq, mq + 0.2)) * (1 - S(t, mq + 1.2, mq + 1.6)) : 0);
+  tr($('k5a'), `scale(${lerp(1.3, 1, S(t, mq, mq + 0.3))})`);
+  op($('halo'), 0.1 + 0.08 * Math.sin(ts * 3));
+  // salto de luz
+  op($('blue5'), 0.5 + 0.25 * rnd(Math.floor(ts * 9)));
+  // partículas
+  for (let i = 13; i <= 15; i++) {
+    const el = $('d' + i);
+    el.style.left = (120 + rnd(i * 17) * 840) + 'px';
+    el.style.top = (350 + ((rnd(i * 23) * 1200 + ts * 20) % 1300)) + 'px';
+    el.style.opacity = 0.2 + 0.2 * Math.abs(Math.sin(ts * 1.5 + i));
+  }
+  // (el texto de la criatura lo lleva el subtítulo, sin duplicarlo)
+}
+
+function s6(t) {
+  $('s6').style.opacity = sceneVis(t, 51.0, 58.95, 0.05);
+  if (t < 50.9 || t > 59.0) return;
+  const p = seg(t, 51.0, 58.95);
+  const svg = $('s6').querySelector('svg');
+  // plano general: la cámara se aleja
+  tr(svg, `scale(${lerp(1.14, 0.94, p)}) translateY(${lerp(0, 40, p)}px)`);
+  svg.style.transformOrigin = '540px 1400px';
+  // sollozo
+  const cry = t >= L.s6_marcos.start && t <= L.s6_marcos.end ? Math.sin(t * 11) * 3 : 0;
+  tr($('embrace'), `translate(${cry}px, ${cry * 0.5}px)`);
+  // el arma cae
+  const gun = $('gun');
+  if (t >= 51.0 && t < 53.4) {
+    const gp = seg(t, 51.1, 51.75);
+    tr(gun, `translate(${lerp(700, 760, gp)}px, ${lerp(1350, 1780, gp * gp)}px) rotate(${gp * 260}deg)`);
+    op(gun, 1 - S(t, 52.6, 53.3));
+  } else op(gun, 0);
+  // la oscuridad envuelve todo
+  op($('dark'), S(t, 55.5, 58.9) * 0.75);
+  op($('warm6'), 0.5 * (1 - S(t, 54, 58.5)) + 0.12);
+  // (la línea final de Sofía la lleva el subtítulo, sin duplicarla)
+}
+
+/* ---------- subtítulos ---------- */
+function subs(t) {
+  const el = $('sub0');
+  // los subtítulos nunca tapan los jumpscares
+  if ((t >= 16.55 && t <= 17.40) || (t >= 44.55 && t <= 47.05)) { op(el, 0); return; }
+  let cur = null;
+  for (const item of TL) {
+    if (t >= item.start - 0.08 && t <= item.end + 0.55) { cur = item; break; }
+  }
+  if (!cur || t >= 58.9) { op(el, 0); return; }
+  const a = Math.min(seg(t, cur.start - 0.08, cur.start + 0.12), 1 - seg(t, cur.end + 0.15, cur.end + 0.55));
+  el.textContent = cur.text;
+  el.className = 'line' + (cur.speaker === 'criatura' ? ' cri' : '');
+  op(el, clamp01(a));
+}
+
+/* ---------- flash / jumpscares ---------- */
+function flashes(t) {
+  const fl = $('flash');
+  let o = 0, col = '#fff';
+  if (t >= 16.60 && t < 16.70) { o = 0.9; col = '#fff'; }
+  else if (t >= 16.70 && t < 16.84) { o = 0.55; col = '#b31212'; }
+  else if (t >= 44.60 && t < 44.72) { o = 0.95; col = '#fff'; }
+  else if (t >= 44.72 && t < 44.90) { o = 0.6; col = '#a00'; }
+  else if (t >= 45.30 && t < 45.38) { o = 0.45; col = '#fff'; }
+  else if (t >= 46.10 && t < 46.16) { o = 0.4; col = '#a00'; }
+  fl.style.background = col; op(fl, o);
+  // portazo: golpe oscuro
+  const dk = $('dark');
+  const slam = (t >= 16.32 && t < 16.52) ? 0.55 * (1 - seg(t, 16.32, 16.52)) : 0;
+  if (t < 55) op(dk, slam);
+}
+
+function faces(t) {
+  const f1 = $('face1'), f2 = $('face2');
+  // cara 1: 16.60 - 17.35
+  if (t >= 16.60 && t < 17.35) {
+    const p = seg(t, 16.60, 17.35);
+    op(f1, 1 - S(t, 17.1, 17.35));
+    const zoom = lerp(1.35, 1.02, S(t, 16.60, 16.95));
+    const sx = 1 + Math.sin(t * 60) * 0.03, sy = 1 + Math.cos(t * 47) * 0.03;
+    tr(f1.querySelector('svg'), `scale(${zoom * sx}, ${zoom * sy}) rotate(${Math.sin(t * 33) * 1.5}deg)`);
+    const jaw = $('creJaw');
+    if (jaw) tr(jaw, `translateY(${lerp(60, 170, S(t, 16.62, 16.85))}px) rotate(${6 + Math.sin(t * 20) * 3}deg)`);
+  } else op(f1, 0);
+  // cara 2 (Sofía): 44.60 - 47.00
+  if (t >= 44.60 && t < 47.00) {
+    const p = seg(t, 44.60, 47.00);
+    op(f2, t < 46.7 ? 1 : 1 - S(t, 46.7, 47.0));
+    const zoom = t < 45.2 ? lerp(1.5, 1.05, S(t, 44.6, 45.2)) : lerp(1.05, 1.18, S(t, 45.2, 46.9));
+    const twist = t < 46.2 ? Math.sin(t * 26) * 4 : Math.sin(t * 6) * 1.2;
+    tr(f2.querySelector('svg'), `scale(${zoom}) rotate(${twist}deg) skewX(${Math.sin(t * 19) * (t < 46.2 ? 5 : 1)}deg)`);
+    const jaw = $('sofiJaw');
+    if (jaw) {
+      const open = t < 45.0 ? S(t, 44.62, 44.85) : (t < 46.3 ? 0.75 + 0.25 * Math.sin(t * 22) : 0.6);
+      tr(jaw, `translateY(${open * 190}px) rotate(${open * 9}deg)`);
+    }
+  } else op(f2, 0);
+}
+
+/* ---------- seek maestro ---------- */
+window.__seek = function (t) {
+  t = Math.max(0, Math.min(DUR - 1 / 60, t));
+  const f = Math.round(t * FPS);
+  // cámara con shake
+  const a = shakeAmp(t);
+  const cx = (rnd(f * 3.7) - 0.5) * 2 * a;
+  const cy = (rnd(f * 7.1) - 0.5) * 2 * a;
+  const rot = (rnd(f * 5.3) - 0.5) * 0.14 * a;
+  tr($('cam'), `translate(${cx}px, ${cy}px) rotate(${rot}deg) scale(${1 + a * 0.0016})`);
+  s1(t); s2(t); s3(t); s4(t); s5(t); s6(t);
+  faces(t); flashes(t); subs(t);
+  // grano
+  const g = $('grain');
+  g.style.backgroundImage = `url(${grainURLs[f % 6]})`;
+  g.style.backgroundPosition = `${(f * 37) % 256}px ${(f * 61) % 256}px`;
+  // corte a negro final + texto
+  const ft = $('finaltext');
+  if (t >= 58.95) {
+    op($('stage'), 1);
+    $('s6').style.opacity = 0;
+    const o = S(t, 59.05, 59.5);
+    op(ft, o);
+    tr(ft, `translateY(${lerp(24, 0, o)}px)`);
+    op($('dark'), 1); // negro total detrás
+    op($('vig'), 0);
+  } else {
+    op(ft, 0);
+    op($('vig'), 1);
+  }
+  // stage visible siempre
+  op($('stage'), 1);
+};
+window.__READY = true;
+</script>
+</body>
+</html>

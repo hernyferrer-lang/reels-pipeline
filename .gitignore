@@ -1,0 +1,28 @@
+# dependencias
+node_modules/
+
+# build intermedio (HTML con timeline inyectado)
+.build/
+
+# frames de QA (regenerables con: node render.mjs --preview)
+preview/
+
+# modelos TTS pesados — descargarlos (ver README § Voz)
+# 109 MB > límite de GitHub (100 MB)
+assets/voice/*.onnx
+
+# pistas candidatas de música no usadas en el render final
+assets/audio/music/cand/audio_007cac2080.mp3
+assets/audio/music/cand/audio_f491f7c4f8.mp3
+assets/audio/music/cand/audio_35cc8b763b.mp3
+assets/audio/music/cand/audio_9ac34b50d2.mp3
+assets/audio/music/cand/audio_92e66fa36d.mp3
+assets/audio/music/cand/audio_d6f4c4b343.mp3
+assets/audio/music/cand/audio_7b66fc5999.mp3
+
+# intermedio de render (el final es out/reel-001.mp4)
+out/reel-001-silent.mp4
+
+# basura de SO / editores
+Thumbs.db
+.DS_Store

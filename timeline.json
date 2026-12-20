@@ -1,0 +1,82 @@
+[
+  {
+    "id": "s1_narr",
+    "speaker": "narrador",
+    "text": "El mundo terminó hace 19 días. Y Marcos solo tenía una razón para seguir vivo… su hija.",
+    "start": 0.3,
+    "end": 7.205,
+    "dur": 6.905
+  },
+  {
+    "id": "s2_padre",
+    "speaker": "padre",
+    "text": "¡Está mordido! ¡Nos va a matar a todos!",
+    "start": 8.6,
+    "end": 11.189,
+    "dur": 2.589
+  },
+  {
+    "id": "s2_marcos",
+    "speaker": "marcos",
+    "text": "¡Tengo una hija en el piso 14! ¡Por favor, necesito encontrarla!",
+    "start": 11.424,
+    "end": 16.3,
+    "dur": 4.876
+  },
+  {
+    "id": "s3_marcos",
+    "speaker": "marcos",
+    "text": "Aguantá, mi amor… papá va a buscarte. Te lo prometí.",
+    "start": 21.961,
+    "end": 27.0,
+    "dur": 5.039
+  },
+  {
+    "id": "s4_sofia_rec",
+    "speaker": "sofia",
+    "text": "Papá… tengo miedo. ¿Cuándo vas a venir?",
+    "start": 31.0,
+    "end": 33.025,
+    "dur": 2.025
+  },
+  {
+    "id": "s4_sofia_q",
+    "speaker": "sofia",
+    "text": "¿Papá…?",
+    "start": 38.2,
+    "end": 38.757,
+    "dur": 0.557
+  },
+  {
+    "id": "s5_marcos_q",
+    "speaker": "marcos",
+    "text": "¿Sofi…?",
+    "start": 41.6,
+    "end": 42.264,
+    "dur": 0.664
+  },
+  {
+    "id": "s5_criatura",
+    "speaker": "criatura",
+    "text": "Papá… encontraste a Sofi",
+    "start": 47.3,
+    "end": 48.829,
+    "dur": 1.529
+  },
+  {
+    "id": "s6_marcos",
+    "speaker": "marcos",
+    "text": "Mi niña… ¿qué te hicieron…?",
+    "start": 52.2,
+    "end": 54.007,
+    "dur": 1.806
+  },
+  {
+    "id": "s6_sofia",
+    "speaker": "criatura",
+    "text": "Papá… no me sueltes. Tengo miedo de mí",
+    "start": 55.0,
+    "end": 57.247,
+    "dur": 2.247
+  }
+]
